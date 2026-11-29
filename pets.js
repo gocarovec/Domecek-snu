@@ -1,40 +1,62 @@
 /**
  * pets.js
- * Vykresluje figurky Littlest Pet Shop v SVG a stará se o jejich potřeby a odemykání.
+ * Katalog 20 unikátních postaviček Littlest Pet Shop, vykreslování v SVG a Muzeum se siluetami.
  */
 
 const GamePets = {
-  PET_POOL: [
-    { id: 'lps_cat',     name: 'Kočička Lili',    species: 'cat',     rare: false },
-    { id: 'lps_bunny',   name: 'Králíček Rosie',  species: 'bunny',   rare: false },
-    { id: 'lps_panda',   name: 'Panda Pípa',      species: 'panda',   rare: false },
-    { id: 'lps_parrot',  name: 'Papoušek Kiki',   species: 'parrot',  rare: false },
-    { id: 'lps_deer',    name: 'Srnka Bambi',     species: 'deer',    rare: false },
-    { id: 'lps_hamster', name: 'Křeček Piškot',   species: 'hamster', rare: false },
-    { id: 'lps_owl',     name: 'Sovička Luna',    species: 'owl',     rare: false },
-    { id: 'lps_fox',     name: 'Lištička Zrzka',  species: 'fox',     rare: true  },
-    { id: 'lps_unicorn', name: 'Jednorožec Bella',species: 'unicorn', rare: true  }
+  // Kompletní kolekce 20 postaviček Littlest Pet Shop do Muzea
+  MUSEUM_CATALOG: [
+    { id: 'lps_dog',        name: 'Štěňátko Bella',     species: 'dog',     rare: false },
+    { id: 'lps_cat',        name: 'Kočička Lili',       species: 'cat',     rare: false },
+    { id: 'lps_bunny',      name: 'Králíček Rosie',     species: 'bunny',   rare: false },
+    { id: 'lps_panda',      name: 'Panda Pípa',         species: 'panda',   rare: false },
+    { id: 'lps_parrot',     name: 'Papoušek Kiki',      species: 'parrot',  rare: false },
+    { id: 'lps_deer',       name: 'Srnka Bambi',        species: 'deer',    rare: false },
+    { id: 'lps_hamster',    name: 'Křeček Piškot',      species: 'hamster', rare: false },
+    { id: 'lps_owl',        name: 'Sovička Luna',       species: 'owl',     rare: false },
+    { id: 'lps_koala',      name: 'Koala Míša',         species: 'koala',   rare: false },
+    { id: 'lps_penguin',    name: 'Tučňák Pingu',       species: 'penguin', rare: false },
+    { id: 'lps_squirrel',   name: 'Veverka Zrzečka',    species: 'squirrel',rare: false },
+    { id: 'lps_piglet',     name: 'Prasátko Růženka',   species: 'piglet',  rare: false },
+    { id: 'lps_bear',       name: 'Medvídek Brumla',    species: 'bear',    rare: false },
+    { id: 'lps_mouse',      name: 'Myška Sýrka',        species: 'mouse',   rare: false },
+    { id: 'lps_duckling',   name: 'Kachnička Žlutka',   species: 'duckling',rare: false },
+    { id: 'lps_seal',       name: 'Tuleník Bublinka',   species: 'seal',    rare: false },
+    { id: 'lps_chinchilla', name: 'Činčila Chlupka',    species: 'chinchilla', rare: true },
+    { id: 'lps_fox',        name: 'Lištička Zrzka',     species: 'fox',     rare: true  },
+    { id: 'lps_pegasus',    name: 'Pegas Nebíčko',      species: 'pegasus', rare: true  },
+    { id: 'lps_unicorn',    name: 'Jednorožec Hviezda', species: 'unicorn', rare: true  }
   ],
 
   decayTimer: null,
 
   getPetSVG(species = 'dog') {
     const palettes = {
-      dog:     { body: '#d8a47f', ear: '#8d5b3c', accent: '#fff4e6', eye: '#4cc9f0', nose: '#593725' },
-      cat:     { body: '#c8b6ff', ear: '#9d81f7', accent: '#f3eeff', eye: '#72efdd', nose: '#ff8fab' },
-      bunny:   { body: '#ffc8dd', ear: '#ffafcc', accent: '#fff0f6', eye: '#a2d2ff', nose: '#ff758f' },
-      fox:     { body: '#ff9e44', ear: '#d95d1e', accent: '#fff5eb', eye: '#80ed99', nose: '#3d251e' },
-      panda:   { body: '#ffffff', ear: '#3a3248', accent: '#e8f4ff', eye: '#74b9ff', nose: '#3a3248' },
-      parrot:  { body: '#7ae582', ear: '#ff7b00', accent: '#fff3b0', eye: '#ff5d8f', nose: '#ffb703' },
-      deer:    { body: '#e6b89c', ear: '#b5838d', accent: '#fff1e6', eye: '#80ed99', nose: '#6d4c41' },
-      hamster: { body: '#ffd166', ear: '#f4a261', accent: '#fff8e7', eye: '#4cc9f0', nose: '#ff8fab' },
-      owl:     { body: '#b8c0ff', ear: '#7b2cbf', accent: '#f8f7ff', eye: '#ffd166', nose: '#ff9f1c' },
-      unicorn: { body: '#fff0f6', ear: '#ffafcc', accent: '#e0cfff', eye: '#c77dff', nose: '#ff758f' }
+      dog:        { body: '#d8a47f', ear: '#8d5b3c', accent: '#fff4e6', eye: '#4cc9f0', nose: '#593725' },
+      cat:        { body: '#c8b6ff', ear: '#9d81f7', accent: '#f3eeff', eye: '#72efdd', nose: '#ff8fab' },
+      bunny:      { body: '#ffc8dd', ear: '#ffafcc', accent: '#fff0f6', eye: '#a2d2ff', nose: '#ff758f' },
+      fox:        { body: '#ff9e44', ear: '#d95d1e', accent: '#fff5eb', eye: '#80ed99', nose: '#3d251e' },
+      panda:      { body: '#ffffff', ear: '#3a3248', accent: '#e8f4ff', eye: '#74b9ff', nose: '#3a3248' },
+      parrot:     { body: '#7ae582', ear: '#ff7b00', accent: '#fff3b0', eye: '#ff5d8f', nose: '#ffb703' },
+      deer:       { body: '#e6b89c', ear: '#b5838d', accent: '#fff1e6', eye: '#80ed99', nose: '#6d4c41' },
+      hamster:    { body: '#ffd166', ear: '#f4a261', accent: '#fff8e7', eye: '#4cc9f0', nose: '#ff8fab' },
+      owl:        { body: '#b8c0ff', ear: '#7b2cbf', accent: '#f8f7ff', eye: '#ffd166', nose: '#ff9f1c' },
+      koala:      { body: '#adb5bd', ear: '#6c757d', accent: '#f8f9fa', eye: '#48cae4', nose: '#343a40' },
+      penguin:    { body: '#3d405b', ear: '#f4a261', accent: '#ffffff', eye: '#90e0ef', nose: '#f77f00' },
+      squirrel:   { body: '#e07a5f', ear: '#9e2a2b', accent: '#f4f1de', eye: '#81b29a', nose: '#540b0e' },
+      piglet:     { body: '#ffb3c6', ear: '#fb6f92', accent: '#ffe5ec', eye: '#74c0fc', nose: '#ff4d6d' },
+      bear:       { body: '#b08968', ear: '#7f5539', accent: '#ede0d4', eye: '#52b788', nose: '#432818' },
+      mouse:      { body: '#ced4da', ear: '#ffafcc', accent: '#f8f9fa', eye: '#b5179e', nose: '#ff758f' },
+      duckling:   { body: '#ffe169', ear: '#ff9f1c', accent: '#fff9db', eye: '#4ea8de', nose: '#ff7b00' },
+      seal:       { body: '#caf0f8', ear: '#90e0ef', accent: '#ffffff', eye: '#0096c7', nose: '#023e8a' },
+      chinchilla: { body: '#dee2e6', ear: '#adb5bd', accent: '#ffffff', eye: '#c77dff', nose: '#ff8fab' },
+      pegasus:    { body: '#bde0fe', ear: '#a2d2ff', accent: '#ffffff', eye: '#ffafcc', nose: '#ff758f' },
+      unicorn:    { body: '#fff0f6', ear: '#ffafcc', accent: '#e0cfff', eye: '#c77dff', nose: '#ff758f' }
     };
     const p = palettes[species] || palettes.dog;
 
     let earsSVG = '';
-    if (species === 'dog' || species === 'deer') {
+    if (species === 'dog' || species === 'deer' || species === 'seal') {
       earsSVG = `
         <ellipse cx="22" cy="48" rx="11" ry="22" transform="rotate(18 22 48)" fill="${p.ear}"/>
         <ellipse cx="78" cy="48" rx="11" ry="22" transform="rotate(-18 78 48)" fill="${p.ear}"/>
@@ -46,16 +68,18 @@ const GamePets = {
         <ellipse cx="65" cy="20" rx="8" ry="22" transform="rotate(10 65 20)" fill="${p.body}"/>
         <ellipse cx="65" cy="20" rx="4" ry="16" transform="rotate(10 65 20)" fill="#ff8fab"/>
       `;
-    } else if (species === 'panda' || species === 'hamster') {
+    } else if (['panda', 'hamster', 'koala', 'bear', 'mouse', 'chinchilla'].includes(species)) {
       earsSVG = `
-        <circle cx="24" cy="24" r="11" fill="${p.ear}"/>
-        <circle cx="76" cy="24" r="11" fill="${p.ear}"/>
+        <circle cx="24" cy="24" r="12" fill="${p.ear}"/>
+        <circle cx="24" cy="24" r="6" fill="${p.accent}"/>
+        <circle cx="76" cy="24" r="12" fill="${p.ear}"/>
+        <circle cx="76" cy="24" r="6" fill="${p.accent}"/>
       `;
-    } else if (species === 'unicorn') {
+    } else if (species === 'unicorn' || species === 'pegasus') {
       earsSVG = `
         <polygon points="20,42 26,12 44,32" fill="${p.ear}"/>
         <polygon points="80,42 74,12 56,32" fill="${p.ear}"/>
-        <polygon points="45,22 50,2 55,22" fill="#ffd64d"/>
+        ${species === 'unicorn' ? '<polygon points="45,22 50,2 55,22" fill="#ffd64d"/>' : '<path d="M 14 78 Q 2 62 24 68 Z" fill="#ffffff"/><path d="M 86 78 Q 98 62 76 68 Z" fill="#ffffff"/>'}
       `;
     } else {
       earsSVG = `
@@ -98,6 +122,50 @@ const GamePets = {
 
   init() {
     this.startNeedsDecayLoop();
+  },
+
+  /**
+   * Získá seznam všech druhů (species), které hráč už kdy objevil/vlastní
+   */
+  getDiscoveredSpecies() {
+    const state = GameStorage.state;
+    if (!state) return ['dog'];
+    if (!Array.isArray(state.discoveredSpecies)) {
+      state.discoveredSpecies = ['dog'];
+    }
+    state.rooms.forEach(r => {
+      if (r.pet && !state.discoveredSpecies.includes(r.pet.species)) {
+        state.discoveredSpecies.push(r.pet.species);
+      }
+    });
+    return state.discoveredSpecies;
+  },
+
+  /**
+   * Vykreslí Muzeum všech 20 postaviček (barevné získané vs. černobílé siluety)
+   */
+  renderMuseum() {
+    const grid = document.getElementById('museum-grid');
+    const summary = document.getElementById('museum-summary');
+    if (!grid) return;
+
+    const discovered = this.getDiscoveredSpecies();
+    const unlockedCount = this.MUSEUM_CATALOG.filter(item => discovered.includes(item.species)).length;
+
+    if (summary) {
+      summary.textContent = `Objeveno v muzeu: ${unlockedCount} / ${this.MUSEUM_CATALOG.length} postaviček`;
+    }
+
+    grid.innerHTML = this.MUSEUM_CATALOG.map((item, index) => {
+      const isUnlocked = discovered.includes(item.species);
+      return `
+        <article class="museum-card ${isUnlocked ? 'is-unlocked' : 'is-locked'}">
+          <span class="museum-pet-num">#${index + 1}${item.rare ? ' ⭐' : ''}</span>
+          <div class="museum-pet-art">${this.getPetSVG(item.species)}</div>
+          <div class="museum-pet-name">${isUnlocked ? item.name : '???'}</div>
+        </article>
+      `;
+    }).join('');
   },
 
   careForPet(roomId, action = 'all') {
@@ -148,12 +216,17 @@ const GamePets = {
       }
     }
 
-    const ownedIds = state.rooms.filter(r => r.pet).map(r => r.pet.id);
+    const discovered = this.getDiscoveredSpecies();
     let candidate = preferRare
-      ? this.PET_POOL.find(p => p.rare && !ownedIds.includes(p.id))
-      : this.PET_POOL.find(p => !ownedIds.includes(p.id));
+      ? this.MUSEUM_CATALOG.find(p => p.rare && !discovered.includes(p.species))
+      : this.MUSEUM_CATALOG.find(p => !discovered.includes(p.species));
+
     if (!candidate) {
-      candidate = this.PET_POOL[Math.floor(Math.random() * this.PET_POOL.length)];
+      candidate = this.MUSEUM_CATALOG[Math.floor(Math.random() * this.MUSEUM_CATALOG.length)];
+    }
+
+    if (!discovered.includes(candidate.species)) {
+      discovered.push(candidate.species);
     }
 
     freeRoom.pet = {
