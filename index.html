@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Littlest Pet Shop: Činžovní domeček snů</title>
+  <title>Littlest Pet Shop: Sedmipatrový domeček snů</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,9 +24,9 @@
       --c-lilac: #e0cfff;
       --c-lilac-strong: #9b7bf7;
       --c-brick: #d97b66;
-      --c-brick-dark: #a65240;
-      --c-stair-wall: #f4ece1;
-      --c-stair-wood: #c89d74;
+      --c-brick-dark: #4a5568;
+      --c-stair-wall: #f8f1e7;
+      --c-stair-wood: #b88456;
       --c-text: #4a3f5c;
       --c-text-soft: #7d7092;
       --c-danger: #ff8a8a;
@@ -48,10 +48,9 @@
       font-family: var(--font-body);
       color: var(--c-text);
       background:
-        radial-gradient(circle at 10% 10%, var(--c-pink) 0, transparent 35%),
-        radial-gradient(circle at 90% 20%, var(--c-sky) 0, transparent 35%),
-        radial-gradient(circle at 50% 100%, var(--c-mint) 0, transparent 40%),
-        linear-gradient(160deg, var(--c-bg), var(--c-bg-2));
+        radial-gradient(circle at 12% 12%, #ffe0f0 0, transparent 35%),
+        radial-gradient(circle at 88% 18%, #d8f1ff 0, transparent 35%),
+        linear-gradient(180deg, #e3f4ff 0%, #fdf6ff 75%, #cbe8ba 75%, #b5d99c 100%);
       background-attachment: fixed;
     }
 
@@ -61,9 +60,8 @@
     .hidden { display: none !important; }
 
     #app { min-height: 100vh; display: flex; flex-direction: column; }
-    .screen { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1260px; margin: 0 auto; padding: 14px; }
+    .screen { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1280px; margin: 0 auto; padding: 14px; }
 
-    /* Tlačítka a karty */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 20px; border-radius: 999px; font-family: var(--font-head);
@@ -127,217 +125,235 @@
     .hud {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       background: var(--c-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
-      padding: 10px 16px; position: sticky; top: 8px; z-index: 20;
+      padding: 10px 16px; position: sticky; top: 8px; z-index: 25;
     }
     .hud-left, .hud-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .hud-title { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; color: var(--c-lilac-strong); }
     .currency { display: inline-flex; align-items: center; gap: 6px; background: var(--c-lemon); padding: 7px 15px; border-radius: 999px; font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; }
 
     /* ==========================================================
-       ARCHITEKTONICKÝ ŘEZ ČINŽOVNÍM DOMEM SE SCHODIŠTĚM UPROSTŘED
+       7PATROVÝ ČINŽOVNÍ DŮM SE STŘECHOU A REÁLNÝM SCHODIŠTĚM
        ========================================================== */
-    .tenement-wrapper {
+    .tenement-scene {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 8px 0 28px;
+      padding: 10px 0 36px;
+      position: relative;
     }
 
-    /* Střecha a střešní terasa inspirovaná výkresem */
-    .tenement-roof {
+    /* Sedlová střecha s komínem jako na obrázku */
+    .house-roof-wrap {
+      width: 104%;
+      max-width: 1240px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: -2px;
+      z-index: 3;
+    }
+
+    .house-roof {
       width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 180px 1fr;
-      align-items: end;
-      margin-bottom: -4px;
-      z-index: 2;
-    }
-
-    .roof-gable {
-      height: 54px;
-      background: linear-gradient(135deg, #e57a67 0%, #c85a48 100%);
-      clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
-      border-bottom: 6px solid var(--c-brick-dark);
+      height: 110px;
+      background: linear-gradient(135deg, #d86c5c 0%, #b84b3c 50%, #99392c 100%);
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
+      padding-bottom: 14px;
       color: #fff;
       font-family: var(--font-head);
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    .roof-chimney {
-      height: 68px;
-      background: repeating-linear-gradient(0deg, #d97b66 0px, #d97b66 10px, #b85b48 10px, #b85b48 12px);
-      border: 4px solid var(--c-brick-dark);
-      border-bottom: none;
-      border-radius: 8px 8px 0 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-head);
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    .house-chimney {
+      position: absolute;
+      top: 12px;
+      right: 24%;
+      width: 44px;
+      height: 64px;
+      background: repeating-linear-gradient(0deg, #b84b3c 0px, #b84b3c 10px, #852e22 10px, #852e22 12px);
+      border: 3px solid #6b2218;
+      border-radius: 4px 4px 0 0;
+      z-index: -1;
     }
 
-    .roof-terrace {
-      height: 36px;
-      border-top: 4px solid #7d7092;
-      border-right: 4px solid #7d7092;
-      background: repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(125,112,146,0.35) 18px, rgba(125,112,146,0.35) 21px);
-      border-bottom: 6px solid var(--c-brick-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--c-text-soft);
-    }
-
-    /* Tělo činžovního domu: Levé křídlo | Centrální schodiště | Pravé křídlo */
+    /* Hlavní konstrukce 7patrového domu */
     .tenement-building {
       width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 180px 1fr;
+      max-width: 1180px;
       background: var(--c-brick-dark);
       border: 8px solid var(--c-brick-dark);
-      border-radius: 6px 6px 18px 18px;
+      border-radius: 4px 4px 12px 12px;
       box-shadow: var(--shadow-pop);
-      overflow: hidden;
-    }
-
-    .tenement-wing {
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    /* Jedno patro domu: [Byt vlevo] | [Centrální schodiště se stupni] | [Byt vpravo] */
+    .tenement-story {
+      display: grid;
+      grid-template-columns: 1fr 185px 1fr;
       background: var(--c-brick-dark);
     }
 
-    /* Centrální schodišťová šachta (2 patra + podesta) */
-    .stairwell {
+    /* Centrální schodišťová šachta s reálnými schody a podestou */
+    .stairwell-cell {
       background: var(--c-stair-wall);
       border-left: 6px solid var(--c-brick-dark);
       border-right: 6px solid var(--c-brick-dark);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      padding: 8px 6px 0 6px;
       position: relative;
-    }
-
-    .stair-floor {
-      flex: 1;
-      position: relative;
-      border-bottom: 6px solid var(--c-brick-dark);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 10px 8px;
       overflow: hidden;
     }
-    .stair-floor:last-child { border-bottom: none; }
 
-    .floor-badge {
+    .floor-sign {
       align-self: center;
       background: #fff;
       border: 2px solid var(--c-stair-wood);
       border-radius: 999px;
-      padding: 2px 10px;
+      padding: 2px 12px;
       font-family: var(--font-head);
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--c-text-soft);
-      z-index: 2;
+      color: var(--c-text);
+      z-index: 3;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
     }
 
-    /* Dveře do bytů vlevo a vpravo na chodbě */
-    .hallway-doors {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      height: 100%;
+    /* Vnitřní chodba s dveřmi do bytů a reálným schodištěm */
+    .staircase-interior {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 32px 1fr 32px;
+      align-items: end;
+      gap: 4px;
+      margin-top: 8px;
       position: relative;
-      z-index: 2;
     }
 
     .apt-door {
-      width: 34px;
-      height: 76px;
-      background: #e2b887;
-      border: 3px solid #9e7346;
+      height: 86px;
+      background: linear-gradient(180deg, #deb484 0%, #c99763 100%);
+      border: 3px solid #8c5e32;
       border-bottom: none;
-      border-radius: 6px 6px 0 0;
+      border-radius: 5px 5px 0 0;
       position: relative;
-      box-shadow: inset 0 0 0 3px #f3d2aa;
+      box-shadow: inset 0 0 0 3px #f2d3ae;
     }
     .apt-door::after {
       content: "";
       position: absolute;
-      top: 50%;
+      top: 52%;
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #6e4b26;
+      background: #5c3a18;
     }
     .apt-door.left::after { right: 5px; }
     .apt-door.right::after { left: 5px; }
 
-    /* Šikmé schodiště uprostřed šachty (jako na výkrese) */
-    .stairs-graphic {
-      position: absolute;
-      inset: 28px 14px 0 14px;
-      z-index: 1;
-      pointer-events: none;
+    /* Čelně viděné dřevěné schody se stupni a zábradlím (jako na 1. fotce) */
+    .real-stairs-flight {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
     }
 
-    .stairs-graphic svg {
+    .stairs-steps {
       width: 100%;
-      height: 100%;
+      height: 88%;
+      background: repeating-linear-gradient(
+        180deg,
+        #d8a777 0px,
+        #d8a777 11px,
+        #8c5e32 11px,
+        #8c5e32 14px
+      );
+      border-left: 4px solid #8c5e32;
+      border-right: 4px solid #8c5e32;
+      box-shadow: inset 0 8px 14px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    /* Zábradlí podél schodů */
+    .stairs-steps::before,
+    .stairs-steps::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #f5dec3;
+    }
+    .stairs-steps::before { left: 4px; }
+    .stairs-steps::after { right: 4px; }
+
+    /* Travnatá zahrada a stromečky u paty domu */
+    .house-ground {
+      width: 106%;
+      max-width: 1260px;
+      height: 36px;
+      background: linear-gradient(180deg, #8ec973 0%, #6da854 100%);
+      border-radius: 999px;
+      margin-top: -6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      font-size: 1.8rem;
+      box-shadow: var(--shadow-soft);
     }
 
     /* ==========================================================
-       POKOJ V ČINŽOVNÍM DOMĚ
+       BYT / POKOJ V ČINŽOVNÍM DOMĚ
        ========================================================== */
     .room {
       position: relative;
       background: var(--c-card);
       display: flex;
       flex-direction: column;
-      transition: background 0.2s ease;
     }
 
     .room-header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 14px; background: var(--c-pink);
+      padding: 7px 14px; background: var(--c-pink);
     }
-    .room[data-room-id="2"] .room-header { background: var(--c-sky); }
-    .room[data-room-id="3"] .room-header { background: var(--c-mint); }
-    .room[data-room-id="4"] .room-header { background: var(--c-lilac); }
+    .tenement-story:nth-child(even) .room-header { background: var(--c-sky); }
+    .tenement-story:nth-child(3n) .room-header { background: var(--c-mint); }
 
-    .room-name { font-size: 1rem; }
-    .room-owner { font-size: 0.85rem; font-weight: 700; color: var(--c-text); }
+    .room-name { font-size: 0.98rem; }
+    .room-owner { font-size: 0.84rem; font-weight: 700; color: var(--c-text); }
 
     .room-stage {
       position: relative;
-      height: 215px;
-      background: linear-gradient(to bottom, #fff8fc 0%, #fff8fc 60%, #f5dec3 60%, #ebd0b0 100%);
+      height: 205px;
+      background: linear-gradient(to bottom, #fff8fc 0%, #fff8fc 60%, #f3d9b8 60%, #e6c69f 100%);
       overflow: hidden;
     }
     .room-stage::before {
       content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(circle, rgba(255, 170, 205, 0.3) 2px, transparent 2.5px);
+      background-image: radial-gradient(circle, rgba(255, 170, 205, 0.28) 2px, transparent 2.5px);
       background-size: 20px 20px; pointer-events: none;
     }
 
     /* LPS Postavička v pokoji */
     .pet-slot {
-      position: absolute; left: 50%; bottom: 20%; transform: translateX(-50%);
+      position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 3;
       cursor: pointer;
     }
     .pet-avatar {
-      width: 92px; height: 92px;
+      width: 90px; height: 90px;
       display: flex; align-items: center; justify-content: center;
       animation: bobbleHead 2.6s ease-in-out infinite;
       filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.16));
@@ -345,7 +361,7 @@
     }
     .pet-avatar svg { width: 100%; height: 100%; }
     .pet-name {
-      font-family: var(--font-head); font-weight: 600; font-size: 0.85rem;
+      font-family: var(--font-head); font-weight: 600; font-size: 0.84rem;
       background: rgba(255, 255, 255, 0.92); padding: 2px 10px; border-radius: 999px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
@@ -353,9 +369,9 @@
     /* 7 slotů na nábytek */
     .furniture-slots { position: absolute; inset: 0; z-index: 2; }
     .furniture-slot {
-      position: absolute; width: 42px; height: 42px; border-radius: 12px;
+      position: absolute; width: 40px; height: 40px; border-radius: 12px;
       background: rgba(255, 255, 255, 0.72); border: 2px dashed rgba(155, 123, 247, 0.65);
-      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .furniture-slot:hover { transform: scale(1.1); background: #fff; }
@@ -372,8 +388,8 @@
     .furniture-slot[data-furniture-slot="decor"]  { left: 50%; top: 6%; transform: translateX(-50%); }
 
     /* Potřeby */
-    .needs { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 12px; background: #fff; }
-    .need { display: grid; grid-template-columns: 24px 1fr 36px; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .needs { display: flex; flex-direction: column; gap: 5px; padding: 9px 14px 11px; background: #fff; }
+    .need { display: grid; grid-template-columns: 22px 1fr 34px; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .need-value { text-align: right; color: var(--c-text-soft); }
     .need[data-need="hunger"] .progress-fill { background: linear-gradient(90deg, #ffd08a, #ff9f6b); }
     .need[data-need="fun"] .progress-fill    { background: linear-gradient(90deg, #ffc6e0, #ff8fc1); }
@@ -383,8 +399,8 @@
     .room.is-locked .room-stage, .room.is-locked .needs { filter: grayscale(0.85) brightness(0.92); opacity: 0.55; }
     .lock-overlay {
       position: absolute; inset: 0; z-index: 6; display: none;
-      flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(3px); text-align: center; padding: 16px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(3px); text-align: center; padding: 14px;
     }
     .room.is-locked .lock-overlay { display: flex; }
 
@@ -408,6 +424,12 @@
     .modal-title { font-size: 1.4rem; }
     .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .modal-footer { padding: 12px 20px 18px; display: flex; justify-content: flex-end; gap: 10px; }
+
+    /* Původní bohatý prolog O hře */
+    .about-text { line-height: 1.6; }
+    .about-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 4px; }
+    .about-item { background: var(--c-bg); border-radius: var(--radius-md); padding: 14px 10px; text-align: center; font-weight: 700; }
+    .about-item .emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
 
     /* Karty úkolů + tlačítko Hrát minihru */
     .quests-list { display: flex; flex-direction: column; gap: 12px; }
@@ -452,7 +474,6 @@
     .shop-item .btn-buy { width: 100%; padding: 7px 10px; font-size: 0.88rem; }
     .shop-item.is-owned .btn-buy { background: var(--c-mint-strong); }
 
-    /* Animace typické pro LPS figurky (kývání hlavičkou) */
     @keyframes bobbleHead {
       0%, 100% { transform: rotate(-2deg) translateY(0); }
       50% { transform: rotate(2.5deg) translateY(-5px); }
@@ -466,19 +487,18 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* Responzivita pro menší obrazovky */
-    @media (max-width: 820px) {
-      .tenement-roof { grid-template-columns: 1fr 110px 1fr; }
-      .tenement-building { grid-template-columns: 1fr 110px 1fr; }
-      .apt-door { width: 22px; height: 54px; }
-      .room-stage { height: 190px; }
-      .pet-avatar { width: 74px; height: 74px; }
-      .furniture-slot { width: 34px; height: 34px; font-size: 1.15rem; }
+    @media (max-width: 860px) {
+      .tenement-story { grid-template-columns: 1fr 125px 1fr; }
+      .staircase-interior { grid-template-columns: 20px 1fr 20px; }
+      .apt-door { height: 64px; }
+      .room-stage { height: 185px; }
+      .pet-avatar { width: 72px; height: 72px; }
+      .furniture-slot { width: 32px; height: 32px; font-size: 1.1rem; }
     }
-    @media (max-width: 600px) {
-      .tenement-roof { display: none; }
-      .tenement-building { grid-template-columns: 1fr; }
-      .stairwell { display: none; }
+    @media (max-width: 620px) {
+      .house-roof-wrap, .house-ground { display: none; }
+      .tenement-story { grid-template-columns: 1fr; gap: 6px; }
+      .stairwell-cell { display: none; }
       .quest-card { grid-template-columns: 44px 1fr; }
       .quest-actions { grid-column: 1 / -1; flex-direction: row; }
       .quest-actions .btn { flex: 1; }
@@ -495,8 +515,8 @@
     <section id="screen-main-menu" class="screen" data-screen="main-menu">
       <div class="logo">
         <div class="logo-paw" aria-hidden="true">🐾</div>
-        <h1 class="game-title">Littlest Pet Shop:<br />Činžovní domeček snů</h1>
-        <p class="game-subtitle">Postarej se o postavičky, hraj minihry a zařiď jim byty!</p>
+        <h1 class="game-title">Littlest Pet Shop:<br />Domeček snů</h1>
+        <p class="game-subtitle">Postarej se o postavičky, hraj minihry a zařiď jim sedmipatrový dům!</p>
       </div>
 
       <div class="menu-buttons">
@@ -588,7 +608,7 @@
     </section>
 
     <!-- ========================================================
-         HERNÍ OBRAZOVKA – ČINŽOVNÍ DŮM (2 POKOJE VLEVO, SCHODY, 2 VPRAVO)
+         HERNÍ OBRAZOVKA – 7PATROVÝ ČINŽOVNÍ DŮM (14 BYTŮ + SCHODY)
          ======================================================== -->
     <section id="screen-game" class="screen hidden" data-screen="game">
       <header class="hud" id="hud">
@@ -607,193 +627,27 @@
         </div>
       </header>
 
-      <!-- Řez činžovním domem -->
-      <main id="house-container" class="tenement-wrapper">
-
-        <!-- Střecha s podkrovím, komínem a terasou jako na výkrese -->
-        <div class="tenement-roof" aria-hidden="true">
-          <div class="roof-gable">Podkroví</div>
-          <div class="roof-chimney">LPS</div>
-          <div class="roof-terrace">Střešní terasa</div>
+      <main class="tenement-scene">
+        <!-- Střecha a komín jako na obrázku -->
+        <div class="house-roof-wrap" aria-hidden="true">
+          <div class="house-chimney"></div>
+          <div class="house-roof">🐾 LITTLEST PET SHOP REZIDENCE 🐾</div>
         </div>
 
-        <!-- Budova: Levé křídlo (2 pokoje) | Centrální schodiště | Pravé křídlo (2 pokoje) -->
-        <div class="tenement-building">
+        <!-- 7patrová budova (vykreslí se automaticky ze 7. patra dolů do 1. patra) -->
+        <div id="tenement-building" class="tenement-building"></div>
 
-          <!-- LEVÉ KŘÍDLO (Pokoj 2 nahoře vlevo, Pokoj 1 dole vlevo) -->
-          <div class="tenement-wing wing-left">
-
-            <!-- Pokoj 2 (2. patro vlevo) -->
-            <article class="room" data-room-id="2" data-locked="false">
-              <header class="room-header">
-                <h3 class="room-name">2. patro vlevo</h3>
-                <span class="room-owner" data-room-owner>Volný byt</span>
-              </header>
-              <div class="room-stage">
-                <div class="furniture-slots">
-                  <button class="furniture-slot" data-furniture-slot="bed" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="toy" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="rug" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="window" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="decor" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                </div>
-                <div class="pet-slot" data-pet-slot data-room-id="2">
-                  <div class="pet-avatar" data-pet-avatar></div>
-                  <span class="pet-name" data-pet-name>Volný pokoj</span>
-                </div>
-              </div>
-              <div class="needs">
-                <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-                <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-                <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-              </div>
-            </article>
-
-            <!-- Pokoj 1 (1. patro vlevo - startovní) -->
-            <article class="room" data-room-id="1" data-locked="false">
-              <header class="room-header">
-                <h3 class="room-name">1. patro vlevo</h3>
-                <span class="room-owner" data-room-owner>Pejsek</span>
-              </header>
-              <div class="room-stage">
-                <div class="furniture-slots">
-                  <button class="furniture-slot" data-furniture-slot="bed" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="toy" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="rug" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="window" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="decor" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                </div>
-                <div class="pet-slot" data-pet-slot data-room-id="1">
-                  <div class="pet-avatar" data-pet-avatar></div>
-                  <span class="pet-name" data-pet-name>Pejsek</span>
-                </div>
-              </div>
-              <div class="needs">
-                <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>100</span></div>
-                <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>100</span></div>
-                <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>100</span></div>
-              </div>
-            </article>
-
-          </div>
-
-          <!-- CENTRÁLNÍ SCHODIŠTĚ UPROSTŘED DOMU -->
-          <div class="stairwell" aria-hidden="true">
-            <!-- 2. patro podesta -->
-            <div class="stair-floor">
-              <span class="floor-badge">II. PATRO</span>
-              <div class="stairs-graphic">
-                <svg viewBox="0 0 120 180" preserveAspectRatio="none">
-                  <line x1="10" y1="175" x2="110" y2="90" stroke="#c89d74" stroke-width="10" stroke-linecap="round"/>
-                  <line x1="110" y1="90" x2="10" y2="10" stroke="#c89d74" stroke-width="10" stroke-linecap="round"/>
-                  <line x1="10" y1="145" x2="110" y2="60" stroke="#9e7346" stroke-width="3"/>
-                  <line x1="110" y1="60" x2="10" y2="-15" stroke="#9e7346" stroke-width="3"/>
-                </svg>
-              </div>
-              <div class="hallway-doors">
-                <div class="apt-door left"></div>
-                <div class="apt-door right"></div>
-              </div>
-            </div>
-
-            <!-- 1. patro podesta -->
-            <div class="stair-floor">
-              <span class="floor-badge">I. PATRO</span>
-              <div class="stairs-graphic">
-                <svg viewBox="0 0 120 180" preserveAspectRatio="none">
-                  <line x1="10" y1="175" x2="110" y2="90" stroke="#c89d74" stroke-width="10" stroke-linecap="round"/>
-                  <line x1="110" y1="90" x2="10" y2="10" stroke="#c89d74" stroke-width="10" stroke-linecap="round"/>
-                  <line x1="10" y1="145" x2="110" y2="60" stroke="#9e7346" stroke-width="3"/>
-                </svg>
-              </div>
-              <div class="hallway-doors">
-                <div class="apt-door left"></div>
-                <div class="apt-door right"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRAVÉ KŘÍDLO (Pokoj 4 nahoře vpravo, Pokoj 3 dole vpravo) -->
-          <div class="tenement-wing wing-right">
-
-            <!-- Pokoj 4 (2. patro vpravo - zamčený) -->
-            <article class="room is-locked" data-room-id="4" data-locked="true">
-              <header class="room-header">
-                <h3 class="room-name">2. patro vpravo</h3>
-                <span class="room-owner" data-room-owner>Zamčeno</span>
-              </header>
-              <div class="room-stage">
-                <div class="furniture-slots">
-                  <button class="furniture-slot" data-furniture-slot="bed" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="toy" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="rug" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="window" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="decor" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                </div>
-                <div class="pet-slot" data-pet-slot data-room-id="4">
-                  <div class="pet-avatar" data-pet-avatar></div>
-                  <span class="pet-name" data-pet-name>Volný pokoj</span>
-                </div>
-              </div>
-              <div class="needs">
-                <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-                <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-                <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-              </div>
-              <div class="lock-overlay">
-                <span style="font-size:2.4rem">🔒</span>
-                <strong>Byt je zamčený</strong>
-                <button class="btn btn-secondary btn-unlock-room" data-room-id="4" type="button">Odemknout za 🪙 250</button>
-              </div>
-            </article>
-
-            <!-- Pokoj 3 (1. patro vpravo - zamčený) -->
-            <article class="room is-locked" data-room-id="3" data-locked="true">
-              <header class="room-header">
-                <h3 class="room-name">1. patro vpravo</h3>
-                <span class="room-owner" data-room-owner>Zamčeno</span>
-              </header>
-              <div class="room-stage">
-                <div class="furniture-slots">
-                  <button class="furniture-slot" data-furniture-slot="bed" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="toy" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="rug" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="window" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                  <button class="furniture-slot" data-furniture-slot="decor" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
-                </div>
-                <div class="pet-slot" data-pet-slot data-room-id="3">
-                  <div class="pet-avatar" data-pet-avatar></div>
-                  <span class="pet-name" data-pet-name>Volný pokoj</span>
-                </div>
-              </div>
-              <div class="needs">
-                <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-                <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-                <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-              </div>
-              <div class="lock-overlay">
-                <span style="font-size:2.4rem">🔒</span>
-                <strong>Byt je zamčený</strong>
-                <button class="btn btn-secondary btn-unlock-room" data-room-id="3" type="button">Odemknout za 🪙 150</button>
-              </div>
-            </article>
-
-          </div>
-
+        <!-- Zahrádka se stromečky dole -->
+        <div class="house-ground" aria-hidden="true">
+          <span>🌲🌳🌿</span>
+          <span>🌷🌼🏡🌼🌷</span>
+          <span>🌿🌳🌲</span>
         </div>
       </main>
     </section>
 
     <!-- ========================================================
-         MODÁLNÍ OKNO – O HŘE
+         MODÁLNÍ OKNO – O HŘE (PŮVODNÍ BOHATÝ PROLOG)
          ======================================================== -->
     <div id="modal-about" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="about">
       <div class="modal">
@@ -802,8 +656,20 @@
           <button class="btn-icon" data-modal-close="about" type="button">✖️</button>
         </header>
         <div class="modal-body">
-          <p>Vítej v <strong>Littlest Pet Shop: Činžovní domeček snů</strong>! Staráš se o roztomilé figurky LPS s velkýma očima ve svém čtyřpokojovém činžáčku se schodištěm uprostřed.</p>
-          <p>Plň <strong>5 typů úkolů pomocí zábavných miniher</strong> (jako ve hře POU), vydělávej peníze, odemykej nové postavičky a vybavuj byty 7 druhy nábytku!</p>
+          <p class="about-text">
+            Vítej v <strong>Littlest Pet Shop: Domeček snů</strong>! Tvým úkolem je starat se o roztomilé
+            postavičky, krmit je, hrát si s nimi a udržovat je šťastné a zdravé.
+          </p>
+          <p class="about-text">
+            Ve svém velkém sedmipatrovém činžáčku máš 14 bytů rozdělených schodištěm. Každý byt patří jedné
+            postavičce, která potřebuje pozornost. Hraj zábavné minihry, plň úkoly, získávej peníze a nové
+            kamarády a své pokoje zařizuj pelíšky, miskami, hračkami, tapetami, okny, lampičkami a dekoracemi!
+          </p>
+          <div class="about-list">
+            <div class="about-item"><span class="emoji">🍖</span>Péče a krmení</div>
+            <div class="about-item"><span class="emoji">🛋️</span>Zařizování bytů</div>
+            <div class="about-item"><span class="emoji">🎮</span>Minihry a úkoly</div>
+          </div>
         </div>
         <footer class="modal-footer">
           <button class="btn btn-primary" data-modal-close="about" type="button">Rozumím!</button>
@@ -823,7 +689,6 @@
         <div class="modal-body">
           <div class="quests-list" id="quests-list">
 
-            <!-- Úkol 1: Minihra Koupel / Bublinky -->
             <article class="quest-card" data-quest-id="daily-care">
               <div class="quest-icon">🧼</div>
               <div class="quest-body">
@@ -833,7 +698,7 @@
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
                   <span class="progress-text" data-progress-text>0 / 15</span>
                 </div>
-                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="60">Odměna: 🪙 60</div>
+                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="70">Odměna: 🪙 70</div>
               </div>
               <div class="quest-actions">
                 <button class="btn btn-secondary btn-play-minigame" data-minigame="bubbles" type="button">▶️ Hrát</button>
@@ -841,17 +706,16 @@
               </div>
             </article>
 
-            <!-- Úkol 2: Minihra Chytání dobrot (Food Drop jako v POU) -->
             <article class="quest-card" data-quest-id="feeding">
               <div class="quest-icon">🍓</div>
               <div class="quest-body">
                 <h3 class="quest-title">2. Padající dobroty (Minihra)</h3>
-                <p class="quest-desc">Chytej dobrůtky do pusinky (pozor na papričky!). Nasbírej 15 bodů.</p>
+                <p class="quest-desc">Chytej dobrůtky do košíčku! Nasbírej 15 bodů.</p>
                 <div class="progress-row">
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
                   <span class="progress-text" data-progress-text>0 / 15</span>
                 </div>
-                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="80">Odměna: 🪙 80</div>
+                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="90">Odměna: 🪙 90</div>
               </div>
               <div class="quest-actions">
                 <button class="btn btn-secondary btn-play-minigame" data-minigame="food-drop" type="button">▶️ Hrát</button>
@@ -859,7 +723,6 @@
               </div>
             </article>
 
-            <!-- Úkol 3: Minihra Odrážení míčku (Pet Bounce) -->
             <article class="quest-card" data-quest-id="playtime">
               <div class="quest-icon">⚽</div>
               <div class="quest-body">
@@ -869,7 +732,7 @@
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
                   <span class="progress-text" data-progress-text>0 / 12</span>
                 </div>
-                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="90">Odměna: 🪙 90</div>
+                <div class="quest-reward" data-reward data-reward-type="pet" data-reward-amount="1">Odměna: Nová postavička LPS</div>
               </div>
               <div class="quest-actions">
                 <button class="btn btn-secondary btn-play-minigame" data-minigame="ball-bounce" type="button">▶️ Hrát</button>
@@ -877,12 +740,11 @@
               </div>
             </article>
 
-            <!-- Úkol 4: Zařizování bytu -->
             <article class="quest-card" data-quest-id="decorate">
               <div class="quest-icon">🛋️</div>
               <div class="quest-body">
                 <h3 class="quest-title">4. Zařizování pokoje</h3>
-                <p class="quest-desc">Kup 7 kusů nábytku a získej novou LPS postavičku (Kočičku)!</p>
+                <p class="quest-desc">Kup 7 kusů nábytku do bytů a získej novou postavičku LPS!</p>
                 <div class="progress-row">
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
                   <span class="progress-text" data-progress-text>0 / 7</span>
@@ -894,12 +756,11 @@
               </div>
             </article>
 
-            <!-- Úkol 5: Minihra Skákání do nebe (Sky Jump jako v POU) -->
             <article class="quest-card" data-quest-id="special">
               <div class="quest-icon">🌟</div>
               <div class="quest-body">
                 <h3 class="quest-title">5. Skákání do oblak (Speciální výzva)</h3>
-                <p class="quest-desc">Vyskákej po obláčcích co nejvýš (15 skoků) a odemkni vzácnou Lištičku!</p>
+                <p class="quest-desc">Vyskákej po obláčcích (15 skoků) a odemkni vzácnou postavičku!</p>
                 <div class="progress-row">
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
                   <span class="progress-text" data-progress-text>0 / 15</span>
@@ -967,7 +828,7 @@
 
   </div>
 
-  <!-- JavaScript soubory ve stejné složce jako index.html -->
+  <!-- Propojení se všemi JavaScriptovými soubory ve stejné složce -->
   <script src="storage.js"></script>
   <script src="pets.js"></script>
   <script src="rooms.js"></script>
