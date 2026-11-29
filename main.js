@@ -1,6 +1,6 @@
 /**
  * main.js
- * Hlavní inicializace hry, přepínání obrazovek a modálních oken.
+ * Hlavní inicializace hry, přepínání obrazovek, modálních oken a Muzea 20 postaviček.
  */
 
 const GameApp = {
@@ -110,6 +110,11 @@ const GameApp = {
       this.toggleModal('shop', true);
     });
 
+    document.getElementById('btn-open-museum')?.addEventListener('click', () => {
+      if (window.GamePets) GamePets.renderMuseum();
+      this.toggleModal('museum', true);
+    });
+
     document.getElementById('btn-save-exit')?.addEventListener('click', () => {
       GameStorage.saveCurrentGame();
       this.showScreen('main-menu');
@@ -132,7 +137,10 @@ const GameApp = {
     if (hudTitle) hudTitle.textContent = `🏠 ${state.houseName}`;
 
     if (window.GameRooms) GameRooms.renderRooms();
-    if (window.GamePets) GamePets.renderPets();
+    if (window.GamePets) {
+      GamePets.renderPets();
+      GamePets.renderMuseum();
+    }
     if (window.GameQuests) GameQuests.render();
   }
 };
