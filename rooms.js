@@ -1,16 +1,10 @@
 /**
  * rooms.js
- * Správa 4 bytů v činžovním domě (2 vlevo od schodů, 2 vpravo od schodů) a 7 druhů nábytku.
+ * Automaticky vykreslí 7patrový činžovní dům (od 7. patra dolů po 1. patro)
+ * s reálným centrálním schodištěm uprostřed a stará se o 7 druhů nábytku.
  */
 
 const GameRooms = {
-  ROOM_LABELS: {
-    1: '1. patro vlevo',
-    2: '2. patro vlevo',
-    3: '1. patro vpravo',
-    4: '2. patro vpravo'
-  },
-
   FURNITURE_CATALOG: {
     bed:    { name: 'Pelíšek',          icon: '🛏️', price: 40 },
     bowl:   { name: 'Miska na jídlo',   icon: '🥣', price: 20 },
@@ -21,9 +15,87 @@ const GameRooms = {
     decor:  { name: 'Dekorace',         icon: '🪴', price: 45 }
   },
 
+  ROMAN_FLOORS: {
+    1: 'I. PATRO',
+    2: 'II. PATRO',
+    3: 'III. PATRO',
+    4: 'IV. PATRO',
+    5: 'V. PATRO',
+    6: 'VI. PATRO',
+    7: 'VII. PATRO'
+  },
+
   init() {
-    this.bindRoomEvents();
+    this.buildTenementHTML();
     this.bindShopEvents();
+  },
+
+  buildTenementHTML() {
+    const container = document.getElementById('tenement-building');
+    if (!container) return;
+
+    let html = '';
+    for (let floor = 7; floor >= 1; floor--) {
+      const leftId = (floor - 1) * 2 + 1;
+      const rightId = (floor - 1) * 2 + 2;
+
+      html += `
+        <div class="tenement-story" data-floor="${floor}">
+          ${this.createRoomCardHTML(leftId, `${floor}. patro vlevo`)}
+
+          <div class="stairwell-cell" aria-hidden="true">
+            <span class="floor-sign">${this.ROMAN_FLOORS[floor]}</span>
+            <div class="staircase-interior">
+              <div class="apt-door left"></div>
+              <div class="real-stairs-flight">
+                <div class="stairs-steps"></div>
+              </div>
+              <div class="apt-door right"></div>
+            </div>
+          </div>
+
+          ${this.createRoomCardHTML(rightId, `${floor}. patro vpravo`)}
+        </div>
+      `;
+    }
+
+    container.innerHTML = html;
+    this.bindRoomEvents();
+  },
+
+  createRoomCardHTML(roomId, title) {
+    const slots = ['bed', 'bowl', 'toy', 'rug', 'window', 'lamp', 'decor']
+      .map(type => `
+        <button class="furniture-slot" data-furniture-slot="${type}" data-room-id="${roomId}" type="button">
+          <span data-furniture-icon></span><span class="slot-empty-mark">+</span>
+        </button>
+      `).join('');
+
+    return `
+      <article class="room" data-room-id="${roomId}" data-locked="false">
+        <header class="room-header">
+          <h3 class="room-name">${title}</h3>
+          <span class="room-owner" data-room-owner>Volný byt</span>
+        </header>
+        <div class="room-stage">
+          <div class="furniture-slots">${slots}</div>
+          <div class="pet-slot" data-pet-slot data-room-id="${roomId}">
+            <div class="pet-avatar" data-pet-avatar></div>
+            <span class="pet-name" data-pet-name>Volný pokoj</span>
+          </div>
+        </div>
+        <div class="needs">
+          <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+          <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+          <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+        </div>
+        <div class="lock-overlay">
+          <span style="font-size:2.1rem">🔒</span>
+          <strong>Byt je zamčený</strong>
+          <button class="btn btn-secondary btn-unlock-room" data-room-id="${roomId}" type="button">Odemknout</button>
+        </div>
+      </article>
+    `;
   },
 
   bindRoomEvents() {
@@ -59,6 +131,21 @@ const GameRooms = {
         }
       });
     });
+
+    document.querySelectorAll('.pet-slot').forEach(petSlot => {
+      petSlot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (window.GamePets) GamePets.careForPet(Number(petSlot.dataset.roomId), 'all');
+      });
+    });
+
+    document.querySelectorAll('.room .need').forEach(needEl => {
+      needEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const roomId = Number(needEl.closest('.room')?.dataset.roomId);
+        if (window.GamePets) GamePets.careForPet(roomId, needEl.dataset.need);
+      });
+    });
   },
 
   bindShopEvents() {
@@ -75,7 +162,7 @@ const GameRooms = {
     if (!room || !room.locked) return;
 
     if (state.coins < room.unlockCost) {
-      alert(`Nemáš dostatek peněz! Potřebuješ ${room.unlockCost} 🪙.`);
+      this.showNotice(`Nemáš dostatek peněz! Potřebuješ ${room.unlockCost} 🪙.`);
       return;
     }
 
@@ -92,11 +179,10 @@ const GameRooms = {
 
     const room = state.rooms.find(r => r.id === state.selectedRoomId) || state.rooms[0];
     const item = this.FURNITURE_CATALOG[type];
-    if (!room || !item || room.locked) return;
+    if (!room || !item || room.locked || room.furniture[type]) return;
 
-    if (room.furniture[type]) return;
     if (state.coins < item.price) {
-      alert(`Nemáš dostatek mincí! Potřebuješ ${item.price} 🪙.`);
+      this.showNotice(`Nemáš dostatek mincí! Potřebuješ ${item.price} 🪙.`);
       return;
     }
 
@@ -109,6 +195,15 @@ const GameRooms = {
     this.renderShop();
   },
 
+  showNotice(text) {
+    const targetName = document.querySelector('#shop-target-room [data-shop-target-name]');
+    if (targetName) {
+      const prev = targetName.textContent;
+      targetName.textContent = text;
+      setTimeout(() => { this.renderShop(); }, 2000);
+    }
+  },
+
   renderRooms() {
     const state = GameStorage.state;
     if (!state) return;
@@ -119,6 +214,11 @@ const GameRooms = {
 
       roomEl.dataset.locked = String(room.locked);
       roomEl.classList.toggle('is-locked', room.locked);
+
+      const unlockBtn = roomEl.querySelector('.btn-unlock-room');
+      if (unlockBtn) {
+        unlockBtn.textContent = `Odemknout za 🪙 ${room.unlockCost}`;
+      }
 
       Object.keys(this.FURNITURE_CATALOG).forEach(type => {
         const slotEl = roomEl.querySelector(`.furniture-slot[data-furniture-slot="${type}"]`);
@@ -155,9 +255,8 @@ const GameRooms = {
 
     const targetName = document.querySelector('#shop-target-room [data-shop-target-name]');
     if (targetName) {
-      const label = this.ROOM_LABELS[room.id] || `Pokoj ${room.id}`;
       const petSuffix = room.pet ? ` (${room.pet.name})` : ' (Volný byt)';
-      targetName.textContent = `${label}${petSuffix}`;
+      targetName.textContent = `${room.label}${petSuffix}`;
     }
 
     document.querySelectorAll('#shop-grid .shop-item').forEach(itemEl => {

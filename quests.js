@@ -1,6 +1,6 @@
 /**
  * quests.js
- * Úkoly propojené s minihrami ve stylu POU (Bublinková koupel, Padající dobroty, Pinkání míčkem, Skákání do oblak).
+ * Úkoly propojené s minihrami ve stylu POU.
  */
 
 const GameQuests = {
@@ -12,21 +12,18 @@ const GameQuests = {
   },
 
   bindEvents() {
-    // Tlačítka Vyzvednout odměnu
     document.querySelectorAll('#quests-list .btn-claim').forEach(btn => {
       btn.addEventListener('click', () => {
         this.claimReward(btn.dataset.questId);
       });
     });
 
-    // Tlačítka Hrát minihru
     document.querySelectorAll('#quests-list .btn-play-minigame').forEach(btn => {
       btn.addEventListener('click', () => {
         this.startMinigame(btn.dataset.minigame);
       });
     });
 
-    // Zavření minihry
     document.getElementById('btn-close-minigame')?.addEventListener('click', () => {
       this.stopMinigame();
       GameApp.toggleModal('minigame', false);
@@ -50,19 +47,20 @@ const GameQuests = {
     const cardEl = document.querySelector(`.quest-card[data-quest-id="${questId}"]`);
     const rewardEl = cardEl?.querySelector('[data-reward]');
     const rewardType = rewardEl?.dataset.rewardType || 'coins';
-    const rewardAmount = Number(rewardEl?.dataset.rewardAmount || 60);
+    const rewardAmount = Number(rewardEl?.dataset.rewardAmount || 70);
 
-    q.claimed = true;
+    // Opakovatelné minihry se po vyzvednutí vynulují, aby šly hrát znovu
+    if (questId === 'daily-care' || questId === 'feeding' || questId === 'playtime') {
+      q.current = 0;
+    } else {
+      q.claimed = true;
+    }
 
     if (rewardType === 'coins') {
       state.coins += rewardAmount;
-      alert(`Skvělé! Získáváš ${rewardAmount} 🪙!`);
     } else if (rewardType === 'pet') {
       const isRare = questId === 'special';
-      const newPet = GamePets.unlockNewPet(isRare);
-      if (newPet) {
-        alert(`Úžasné! Do činžáčku se nastěhovala nová postavička: ${newPet.name}!`);
-      }
+      GamePets.unlockNewPet(isRare);
     }
 
     GameStorage.saveCurrentGame();
@@ -94,9 +92,6 @@ const GameQuests = {
     });
   },
 
-  /* ==========================================================
-     MINIHERNA VE STYLU POU (4 MINIHRY)
-     ========================================================== */
   stopMinigame() {
     if (this.activeLoop) cancelAnimationFrame(this.activeLoop);
     if (this.timerInterval) clearInterval(this.timerInterval);
@@ -135,7 +130,6 @@ const GameQuests = {
       if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
     };
 
-    // Mapování minihry na úkol
     const questMap = {
       'bubbles':     'daily-care',
       'food-drop':   'feeding',
@@ -148,9 +142,8 @@ const GameQuests = {
       const targetQuest = questMap[type];
       if (score > 0 && targetQuest) {
         this.addProgress(targetQuest, score);
-        // Doplníme i potřeby mazlíčkům a přidáme pár mincí
         if (GameStorage.state) {
-          GameStorage.state.coins += score * 2;
+          GameStorage.state.coins += score * 3;
           GameStorage.state.rooms.forEach(r => {
             if (r.pet) {
               r.pet.hunger = Math.min(100, r.pet.hunger + 15);
@@ -162,7 +155,6 @@ const GameQuests = {
           GameApp.refreshAllUI();
         }
       }
-      alert(`Konec minihry! Nasbírala jsi ${score} bodů a získáváš +${score * 2} 🪙!`);
       GameApp.toggleModal('minigame', false);
       GameApp.toggleModal('quests', true);
     };
@@ -173,7 +165,6 @@ const GameQuests = {
       if (timeLeft <= 0) finishGame();
     }, 1000);
 
-    // 1. MINIHRA: BUBLINKOVÁ KOUPEL (klikání / praskání bublin)
     if (type === 'bubbles') {
       titleEl.textContent = '🧼 Bublinková koupel';
       hintEl.textContent = 'Klikej nebo ťukej na mýdlové bubliny!';
@@ -183,7 +174,7 @@ const GameQuests = {
         updatePointer(e.clientX, e.clientY);
         for (let i = bubbles.length - 1; i >= 0; i--) {
           const b = bubbles[i];
-          if (Math.hypot(b.x - pointerX, b.y - pointerY) <= b.r + 12) {
+          if (Math.hypot(b.x - pointerX, b.y - pointerY) <= b.r + 14) {
             bubbles.splice(i, 1);
             score++;
             scoreEl.textContent = String(score);
@@ -210,12 +201,9 @@ const GameQuests = {
         this.activeLoop = requestAnimationFrame(loop);
       };
       loop();
-    }
-
-    // 2. MINIHRA: PADÁJÍCÍ DOBROTY (Food Drop jako v POU)
-    else if (type === 'food-drop') {
+    } else if (type === 'food-drop') {
       titleEl.textContent = '🍓 Padající dobroty';
-      hintEl.textContent = 'Pohybuj košíčkem vlevo/vpravo a chytej jahůdky a dortíky!';
+      hintEl.textContent = 'Pohybuj košíčkem vlevo/vpravo a chytej dobrůtky!';
       const items = [];
       const foods = ['🍓', '🧁', '🍎', '🍪', '🥕'];
 
@@ -230,7 +218,6 @@ const GameQuests = {
           });
         }
 
-        // Košíček / tlapička dole
         ctx.font = '44px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('🧺', pointerX, 315);
@@ -251,10 +238,7 @@ const GameQuests = {
         this.activeLoop = requestAnimationFrame(loop);
       };
       loop();
-    }
-
-    // 3. MINIHRA: PINKÁNÍ MÍČKEM (Pet Bounce)
-    else if (type === 'ball-bounce') {
+    } else if (type === 'ball-bounce') {
       titleEl.textContent = '⚽ Pinkání s míčkem';
       hintEl.textContent = 'Pohybuj plošinkou a odrážej míček vzhůru!';
       let ball = { x: 260, y: 80, vx: 3.2, vy: 2 };
@@ -263,18 +247,16 @@ const GameQuests = {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ball.x += ball.vx;
         ball.y += ball.vy;
-        ball.vy += 0.14; // gravitace
+        ball.vy += 0.14;
 
         if (ball.x < 20 || ball.x > canvas.width - 20) ball.vx *= -1;
         if (ball.y < 20) ball.vy = Math.abs(ball.vy);
 
-        // Plošinka hráče
         ctx.fillStyle = '#ff7eb9';
         ctx.beginPath();
         ctx.roundRect(pointerX - 55, 305, 110, 16, 8);
         ctx.fill();
 
-        // Odraz míčku
         if (ball.y >= 290 && ball.y <= 315 && Math.abs(ball.x - pointerX) < 62 && ball.vy > 0) {
           ball.vy = -7.2;
           ball.vx = (ball.x - pointerX) * 0.12;
@@ -282,7 +264,6 @@ const GameQuests = {
           scoreEl.textContent = String(score);
         }
 
-        // Pokud spadne dolů, vrátí se nahoru
         if (ball.y > 360) {
           ball = { x: 260, y: 60, vx: (Math.random() - 0.5) * 6, vy: 2 };
         }
@@ -294,10 +275,7 @@ const GameQuests = {
         this.activeLoop = requestAnimationFrame(loop);
       };
       loop();
-    }
-
-    // 4. MINIHRA: SKÁKÁNÍ PO OBLÁČCÍCH (Sky Jump jako v POU)
-    else if (type === 'sky-jump') {
+    } else if (type === 'sky-jump') {
       titleEl.textContent = '🌟 Skákání do oblak';
       hintEl.textContent = 'Veď mazlíčka myší/prstem po modrých obláčcích!';
       let pet = { x: 260, y: 240, vy: -8 };
@@ -314,7 +292,6 @@ const GameQuests = {
         pet.y += pet.vy;
         pet.vy += 0.28;
 
-        // Posun světa nahoru
         if (pet.y < 140 && pet.vy < 0) {
           const dy = 140 - pet.y;
           pet.y = 140;

@@ -1,61 +1,61 @@
 /**
  * storage.js
- * Správa ukládání, načítání a mazání 3 slotů (4 pokoje v činžovním domě).
+ * Správa ukládání, načítání a mazání 3 slotů (7patrový dům = 14 bytů).
  */
 
 const GameStorage = {
-  STORAGE_KEY_PREFIX: 'lps_tenement_slot_',
+  STORAGE_KEY_PREFIX: 'lps_7floor_slot_',
   currentSlotId: null,
   state: null,
 
-  createNewGameData(playerName = 'Kamarádka', houseName = 'Činžovní domeček snů') {
+  createNewGameData(playerName = 'Kamarádka', houseName = 'Sedmipatrový domeček snů') {
+    const rooms = [];
+    // Vytvoříme 14 bytů (7 pater × 2 byty: lichá ID vlevo, sudá ID vpravo)
+    for (let floor = 1; floor <= 7; floor++) {
+      const leftId = (floor - 1) * 2 + 1;
+      const rightId = (floor - 1) * 2 + 2;
+
+      // 1. a 2. patro má odemčené první byty do začátku, vyšší patra se odemykají za mince
+      const leftLocked = floor > 2;
+      const rightLocked = floor > 1;
+
+      rooms.push({
+        id: leftId,
+        floor: floor,
+        side: 'left',
+        label: `${floor}. patro vlevo`,
+        locked: leftLocked,
+        unlockCost: leftLocked ? floor * 120 : 0,
+        pet: leftId === 1 ? {
+          id: 'lps_dog',
+          name: 'Štěňátko Bella',
+          species: 'dog',
+          hunger: 85,
+          fun: 80,
+          energy: 90
+        } : null,
+        furniture: { bed: false, bowl: false, toy: false, rug: false, window: false, lamp: false, decor: false }
+      });
+
+      rooms.push({
+        id: rightId,
+        floor: floor,
+        side: 'right',
+        label: `${floor}. patro vpravo`,
+        locked: rightLocked,
+        unlockCost: rightLocked ? floor * 150 : 0,
+        pet: null,
+        furniture: { bed: false, bowl: false, toy: false, rug: false, window: false, lamp: false, decor: false }
+      });
+    }
+
     return {
       playerName: playerName,
       houseName: houseName,
-      coins: 120,
+      coins: 150,
       selectedRoomId: 1,
       lastSaved: new Date().toISOString(),
-
-      // 4 byty: 2 vlevo od schodů (1, 2) a 2 vpravo od schodů (3, 4)
-      rooms: [
-        {
-          id: 1, // 1. patro vlevo
-          locked: false,
-          unlockCost: 0,
-          pet: {
-            id: 'lps_dog',
-            name: 'Štěňátko Bella',
-            species: 'dog',
-            hunger: 85,
-            fun: 80,
-            energy: 90
-          },
-          furniture: { bed: false, bowl: false, toy: false, rug: false, window: false, lamp: false, decor: false }
-        },
-        {
-          id: 2, // 2. patro vlevo
-          locked: false,
-          unlockCost: 0,
-          pet: null,
-          furniture: { bed: false, bowl: false, toy: false, rug: false, window: false, lamp: false, decor: false }
-        },
-        {
-          id: 3, // 1. patro vpravo
-          locked: true,
-          unlockCost: 150,
-          pet: null,
-          furniture: { bed: false, bowl: false, toy: false, rug: false, window: false, lamp: false, decor: false }
-        },
-        {
-          id: 4, // 2. patro vpravo
-          locked: true,
-          unlockCost: 250,
-          pet: null,
-          furniture: { bed: false, bowl: false, toy: false, rug: false, window: false, lamp: false, decor: false }
-        }
-      ],
-
-      // 5 úkolů propojených s minihrami a zařizováním
+      rooms: rooms,
       quests: {
         'daily-care': { current: 0, target: 15, claimed: false },
         'feeding':    { current: 0, target: 15, claimed: false },
