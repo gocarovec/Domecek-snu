@@ -3,60 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Littlest Pet Shop: Domeček snů</title>
+  <title>Littlest Pet Shop: Činžovní domeček snů</title>
 
-  <!-- Google Fonts: Fredoka (nadpisy) + Nunito (text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==========================================================
-       ZÁKLADNÍ PROMĚNNÉ (pastelová paleta)
-       ========================================================== */
     :root {
       --c-bg: #fdf6ff;
       --c-bg-2: #e8f7ff;
       --c-card: #ffffff;
       --c-pink: #ffc6e0;
-      --c-pink-strong: #ff8fc1;
+      --c-pink-strong: #ff7eb9;
       --c-mint: #c4f5e1;
-      --c-mint-strong: #6fd6a8;
+      --c-mint-strong: #5ac997;
       --c-sky: #c6e7ff;
-      --c-sky-strong: #74b9ff;
+      --c-sky-strong: #62aef7;
       --c-lemon: #fff3b0;
-      --c-lemon-strong: #ffd64d;
       --c-lilac: #e0cfff;
-      --c-lilac-strong: #a98bff;
+      --c-lilac-strong: #9b7bf7;
+      --c-brick: #d97b66;
+      --c-brick-dark: #a65240;
+      --c-stair-wall: #f4ece1;
+      --c-stair-wood: #c89d74;
       --c-text: #4a3f5c;
       --c-text-soft: #7d7092;
-      --c-danger: #ff9a9a;
+      --c-danger: #ff8a8a;
 
       --radius-lg: 24px;
       --radius-md: 16px;
       --radius-sm: 10px;
       --shadow-soft: 0 6px 18px rgba(120, 90, 160, 0.15);
-      --shadow-pop: 0 10px 30px rgba(120, 90, 160, 0.25);
+      --shadow-pop: 0 12px 32px rgba(120, 90, 160, 0.25);
 
       --font-head: "Fredoka", "Trebuchet MS", sans-serif;
       --font-body: "Nunito", "Segoe UI", sans-serif;
     }
 
-    /* ==========================================================
-       RESET A ZÁKLAD
-       ========================================================== */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
 
     body {
       font-family: var(--font-body);
@@ -67,925 +53,435 @@
         radial-gradient(circle at 50% 100%, var(--c-mint) 0, transparent 40%),
         linear-gradient(160deg, var(--c-bg), var(--c-bg-2));
       background-attachment: fixed;
-      min-height: 100vh;
     }
 
-    button {
-      font-family: var(--font-body);
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
+    button { font-family: var(--font-body); cursor: pointer; border: none; background: none; color: inherit; }
+    h1, h2, h3 { font-family: var(--font-head); margin: 0; }
+    p { margin: 0; }
+    .hidden { display: none !important; }
 
-    h1,
-    h2,
-    h3 {
-      font-family: var(--font-head);
-      margin: 0;
-    }
+    #app { min-height: 100vh; display: flex; flex-direction: column; }
+    .screen { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1260px; margin: 0 auto; padding: 14px; }
 
-    p {
-      margin: 0;
-    }
-
-    /* Přepínání obrazovek a modálů: přidej/odeber třídu .hidden */
-    .hidden {
-      display: none !important;
-    }
-
-    #app {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .screen {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* ==========================================================
-       SPOLEČNÉ KOMPONENTY (tlačítka, karty, ikony)
-       ========================================================== */
+    /* Tlačítka a karty */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: 1.05rem;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-family: var(--font-head);
+      font-weight: 600; font-size: 1rem; box-shadow: var(--shadow-soft);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); box-shadow: var(--shadow-pop); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--c-pink-strong), var(--c-lilac-strong)); color: #fff; }
+    .btn-secondary { background: linear-gradient(135deg, var(--c-sky-strong), var(--c-mint-strong)); color: #fff; }
+    .btn-ghost { background: var(--c-card); color: var(--c-text); }
+    .btn-danger { background: var(--c-danger); color: #fff; }
+    .btn-icon { width: 44px; height: 44px; border-radius: 50%; font-size: 1.2rem; background: var(--c-card); display: inline-flex; align-items: center; justify-content: center; }
 
-    .btn:hover:not(:disabled) {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: var(--shadow-pop);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--c-pink-strong), var(--c-lilac-strong));
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: linear-gradient(135deg, var(--c-sky-strong), var(--c-mint-strong));
-      color: #fff;
-    }
-
-    .btn-ghost {
-      background: var(--c-card);
-      color: var(--c-text);
-    }
-
-    .btn-danger {
-      background: var(--c-danger);
-      color: #fff;
-    }
-
-    .btn-icon {
-      width: 48px;
-      height: 48px;
-      padding: 0;
-      border-radius: 50%;
-      font-size: 1.3rem;
-      background: var(--c-card);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .card {
-      background: var(--c-card);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-      padding: 16px;
-    }
-
-    .progress {
-      width: 100%;
-      height: 12px;
-      background: #f0eaf8;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--c-mint-strong), var(--c-sky-strong));
-      transition: width 0.4s ease;
-    }
-
-    .emoji {
-      line-height: 1;
-      display: inline-block;
-    }
+    .card { background: var(--c-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); padding: 16px; }
+    .progress { width: 100%; height: 10px; background: #f0eaf8; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--c-mint-strong), var(--c-sky-strong)); transition: width 0.3s ease; }
 
     /* ==========================================================
-       ÚVODNÍ MENU
+       ÚVODNÍ MENU A SLOTY
        ========================================================== */
-    #screen-main-menu {
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      gap: 32px;
-    }
-
-    .logo {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-paw {
-      font-size: 4.5rem;
-      animation: bounce 2.4s ease-in-out infinite;
-    }
-
+    #screen-main-menu { justify-content: center; align-items: center; text-align: center; gap: 28px; }
+    .logo-paw { font-size: 4.5rem; animation: bounce 2.4s ease-in-out infinite; }
     .game-title {
-      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-size: clamp(2rem, 6vw, 3.5rem);
       background: linear-gradient(90deg, var(--c-pink-strong), var(--c-lilac-strong), var(--c-sky-strong));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      line-height: 1.1;
+      -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1;
     }
+    .game-subtitle { font-size: 1.15rem; color: var(--c-text-soft); font-weight: 600; margin-top: 8px; }
+    .menu-buttons { display: flex; flex-direction: column; gap: 14px; width: min(320px, 90%); }
+    .menu-buttons .btn { width: 100%; padding: 15px 22px; font-size: 1.2rem; }
 
-    .game-subtitle {
-      font-size: 1.2rem;
-      color: var(--c-text-soft);
-      font-weight: 600;
-    }
-
-    .menu-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: min(320px, 90%);
-    }
-
-    .menu-buttons .btn {
-      width: 100%;
-      padding: 16px 22px;
-      font-size: 1.25rem;
-    }
-
-    /* ==========================================================
-       VÝBĚR ULOŽENÉ POZICE (SLOTY)
-       ========================================================== */
-    #screen-save-slots {
-      gap: 24px;
-    }
-
-    .screen-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .screen-title {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-    }
-
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-      flex: 1;
-      align-content: center;
-    }
-
-    .save-slot {
-      position: relative;
-      min-height: 260px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      border: 3px dashed var(--c-lilac);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .save-slot:hover {
-      transform: translateY(-4px);
-      border-color: var(--c-pink-strong);
-    }
-
-    .slot-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--c-lemon);
-      color: var(--c-text);
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    /* Stav: prázdný slot */
-    .slot-empty {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: center;
-      color: var(--c-text-soft);
-    }
-
-    .slot-empty .slot-plus {
-      font-size: 3.5rem;
-      color: var(--c-lilac-strong);
-      line-height: 1;
-    }
-
-    /* Stav: uložená hra */
-    .slot-saved {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .slot-saved-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .slot-avatar {
-      font-size: 2.6rem;
-      background: var(--c-pink);
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .slot-player-name {
-      font-family: var(--font-head);
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-
-    .slot-house-name {
-      font-size: 0.9rem;
-      color: var(--c-text-soft);
-    }
-
-    .slot-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .slot-stat {
-      background: var(--c-bg);
-      border-radius: var(--radius-sm);
-      padding: 8px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    .slot-stat strong {
-      display: block;
-      font-family: var(--font-head);
-      font-size: 1.2rem;
-    }
-
-    .slot-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-    }
-
-    .slot-actions .btn {
-      flex: 1;
-      padding: 10px 14px;
-      font-size: 0.95rem;
-    }
-
-    /* Přepínání stavů slotu přes třídu na kořeni */
-    .save-slot[data-state="empty"] .slot-saved {
-      display: none;
-    }
-
-    .save-slot[data-state="saved"] .slot-empty {
-      display: none;
-    }
-
-    .save-slot[data-state="saved"] .btn-slot-new {
-      display: none;
-    }
-
+    #screen-save-slots { gap: 24px; }
+    .screen-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .slots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; flex: 1; align-content: center; }
+    .save-slot { position: relative; min-height: 250px; display: flex; flex-direction: column; gap: 14px; border: 3px dashed var(--c-lilac); }
+    .slot-badge { position: absolute; top: 12px; right: 12px; background: var(--c-lemon); font-family: var(--font-head); font-weight: 600; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; }
+    .slot-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--c-text-soft); }
+    .slot-empty .slot-plus { font-size: 3.5rem; color: var(--c-lilac-strong); line-height: 1; }
+    .slot-saved { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .slot-saved-header { display: flex; align-items: center; gap: 12px; }
+    .slot-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--c-pink); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .slot-avatar svg { width: 54px; height: 54px; }
+    .slot-player-name { font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; }
+    .slot-house-name { font-size: 0.9rem; color: var(--c-text-soft); }
+    .slot-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .slot-stat { background: var(--c-bg); border-radius: var(--radius-sm); padding: 8px; text-align: center; font-size: 0.9rem; }
+    .slot-stat strong { display: block; font-family: var(--font-head); font-size: 1.2rem; }
+    .slot-actions { display: flex; gap: 8px; margin-top: auto; }
+    .slot-actions .btn { flex: 1; padding: 10px; }
+    .save-slot[data-state="empty"] .slot-saved,
     .save-slot[data-state="empty"] .btn-slot-load,
-    .save-slot[data-state="empty"] .btn-slot-delete {
-      display: none;
-    }
-
-    .save-slot[data-state="saved"] .btn-slot-new {
-      display: none;
-    }
+    .save-slot[data-state="empty"] .btn-slot-delete { display: none; }
+    .save-slot[data-state="saved"] .slot-empty,
+    .save-slot[data-state="saved"] .btn-slot-new { display: none; }
 
     /* ==========================================================
-       HERNÍ OBRAZOVKA – HUD
+       HUD HORNÍ LIŠTA
        ========================================================== */
-    #screen-game {
-      gap: 16px;
-    }
-
+    #screen-game { gap: 14px; }
     .hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--c-card);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-      padding: 12px 16px;
-      position: sticky;
-      top: 8px;
-      z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--c-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+      padding: 10px 16px; position: sticky; top: 8px; z-index: 20;
     }
-
-    .hud-left,
-    .hud-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .hud-title {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--c-lilac-strong);
-    }
-
-    .currency {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--c-lemon);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: 1.15rem;
-    }
-
-    .currency-icon {
-      font-size: 1.3rem;
-    }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hud-title { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; color: var(--c-lilac-strong); }
+    .currency { display: inline-flex; align-items: center; gap: 6px; background: var(--c-lemon); padding: 7px 15px; border-radius: 999px; font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; }
 
     /* ==========================================================
-       DŮM (MŘÍŽKA POKOJŮ)
+       ARCHITEKTONICKÝ ŘEZ ČINŽOVNÍM DOMEM SE SCHODIŠTĚM UPROSTŘED
        ========================================================== */
-    .house-container {
+    .tenement-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 28px;
+    }
+
+    /* Střecha a střešní terasa inspirovaná výkresem */
+    .tenement-roof {
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      padding: 12px 0 24px;
-    }
-
-    @media (min-width: 900px) {
-      .house-container {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .room {
-      position: relative;
-      background: var(--c-card);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease;
-    }
-
-    .room:hover {
-      transform: translateY(-3px);
-    }
-
-    .room-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--c-pink);
-    }
-
-    .room:nth-child(2n) .room-header {
-      background: var(--c-sky);
-    }
-
-    .room:nth-child(3n) .room-header {
-      background: var(--c-mint);
-    }
-
-    .room-name {
-      font-size: 1.05rem;
-    }
-
-    .room-owner {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--c-text-soft);
-    }
-
-    /* Vnitřek pokoje: stěna + podlaha */
-    .room-stage {
-      position: relative;
-      height: 220px;
-      background:
-        linear-gradient(to bottom, #fff7fb 0%, #fff7fb 58%, #ffe9d6 58%, #ffe0c2 100%);
-      overflow: hidden;
-    }
-
-    .room-stage::before {
-      /* jemný vzor tapety */
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle, rgba(255, 180, 210, 0.35) 2px, transparent 2.5px);
-      background-size: 22px 22px;
-      pointer-events: none;
-    }
-
-    /* Pet slot */
-    .pet-slot {
-      position: absolute;
-      left: 50%;
-      bottom: 28%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
+      grid-template-columns: 1fr 180px 1fr;
+      align-items: end;
+      margin-bottom: -4px;
       z-index: 2;
     }
 
-    .pet-avatar {
-      font-size: 3.6rem;
-      animation: bounce 2.8s ease-in-out infinite;
-      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.12));
-    }
-
-    .pet-name {
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: 0.9rem;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 2px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Sloty na nábytek – 7 pozic */
-    .furniture-slots {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    .furniture-slot {
-      position: absolute;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.7);
-      border: 2px dashed rgba(169, 139, 255, 0.6);
+    .roof-gable {
+      height: 54px;
+      background: linear-gradient(135deg, #e57a67 0%, #c85a48 100%);
+      clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+      border-bottom: 6px solid var(--c-brick-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      transition: transform 0.15s ease, background 0.15s ease;
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
     }
 
-    .furniture-slot:hover {
-      transform: scale(1.1);
-      background: #fff;
-    }
-
-    .furniture-slot.is-filled {
-      border: 2px solid transparent;
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .furniture-slot .slot-empty-mark {
-      font-size: 1rem;
-      color: var(--c-lilac-strong);
+    .roof-chimney {
+      height: 68px;
+      background: repeating-linear-gradient(0deg, #d97b66 0px, #d97b66 10px, #b85b48 10px, #b85b48 12px);
+      border: 4px solid var(--c-brick-dark);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: var(--font-head);
       font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
     }
 
-    .furniture-slot.is-filled .slot-empty-mark {
-      display: none;
-    }
-
-    /* Pozice jednotlivých slotů (procentuálně, ať to sedí na každý rozměr) */
-    .furniture-slot[data-furniture-slot="bed"]     { left: 6%;  bottom: 6%; }
-    .furniture-slot[data-furniture-slot="bowl"]    { left: 22%; bottom: 6%; }
-    .furniture-slot[data-furniture-slot="toy"]     { right: 22%; bottom: 6%; }
-    .furniture-slot[data-furniture-slot="rug"]     { right: 6%;  bottom: 6%; }
-    .furniture-slot[data-furniture-slot="window"]  { left: 6%;  top: 10%; }
-    .furniture-slot[data-furniture-slot="lamp"]    { right: 6%; top: 10%; }
-    .furniture-slot[data-furniture-slot="decor"]   { left: 50%; top: 8%; transform: translateX(-50%); }
-    .furniture-slot[data-furniture-slot="decor"]:hover { transform: translateX(-50%) scale(1.1); }
-
-    /* Potřeby (hlad, zábava, energie/čistota) */
-    .needs {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px 14px 14px;
-    }
-
-    .need {
-      display: grid;
-      grid-template-columns: 28px 1fr 42px;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .need-icon {
-      font-size: 1.2rem;
-      text-align: center;
-    }
-
-    .need-value {
-      text-align: right;
-      color: var(--c-text-soft);
-    }
-
-    .need .progress {
-      height: 10px;
-    }
-
-    .need[data-need="hunger"] .progress-fill     { background: linear-gradient(90deg, #ffd08a, #ff9f6b); }
-    .need[data-need="fun"] .progress-fill        { background: linear-gradient(90deg, #ffc6e0, #ff8fc1); }
-    .need[data-need="energy"] .progress-fill     { background: linear-gradient(90deg, #c6e7ff, #74b9ff); }
-
-    /* Zamčený pokoj */
-    .room.is-locked .room-stage,
-    .room.is-locked .needs {
-      filter: grayscale(0.8) brightness(0.9);
-      opacity: 0.6;
-    }
-
-    .lock-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(3px);
-      text-align: center;
-      padding: 16px;
-    }
-
-    .room.is-locked .lock-overlay {
-      display: flex;
-    }
-
-    .lock-icon {
-      font-size: 2.6rem;
-    }
-
-    .lock-text {
-      font-weight: 700;
-    }
-
-    /* ==========================================================
-       MODÁLNÍ OKNA (ZÁKLAD)
-       ========================================================== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(74, 63, 92, 0.45);
+    .roof-terrace {
+      height: 36px;
+      border-top: 4px solid #7d7092;
+      border-right: 4px solid #7d7092;
+      background: repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(125,112,146,0.35) 18px, rgba(125,112,146,0.35) 21px);
+      border-bottom: 6px solid var(--c-brick-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      backdrop-filter: blur(3px);
-    }
-
-    .modal {
-      background: var(--c-card);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-pop);
-      width: min(560px, 100%);
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: pop-in 0.25s ease-out;
-    }
-
-    .modal-wide {
-      width: min(760px, 100%);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 20px;
-      background: linear-gradient(90deg, var(--c-pink), var(--c-lilac));
-    }
-
-    .modal-title {
-      font-size: 1.5rem;
-    }
-
-    .modal-body {
-      padding: 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-footer {
-      padding: 14px 20px 20px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    /* O hře */
-    .about-text {
-      line-height: 1.6;
-    }
-
-    .about-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-    }
-
-    .about-item {
-      background: var(--c-bg);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      text-align: center;
-    }
-
-    .about-item .emoji {
-      font-size: 2rem;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    /* ÚKOLY */
-    .quests-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .quest-card {
-      display: grid;
-      grid-template-columns: 56px 1fr auto;
-      align-items: center;
-      gap: 14px;
-      background: var(--c-bg);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .quest-card.is-completed {
-      background: var(--c-mint);
-    }
-
-    .quest-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--c-card);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .quest-body {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .quest-title {
-      font-size: 1.1rem;
-    }
-
-    .quest-desc {
-      font-size: 0.9rem;
-      color: var(--c-text-soft);
-    }
-
-    .progress-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .progress-row .progress {
-      flex: 1;
-    }
-
-    .progress-text {
       font-size: 0.85rem;
       font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .quest-reward {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--c-lilac-strong);
-    }
-
-    .quest-card .btn-claim {
-      padding: 10px 14px;
-      font-size: 0.95rem;
-      white-space: nowrap;
-    }
-
-    /* OBCHOD */
-    .shop-target {
-      background: var(--c-lemon);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 14px;
-    }
-
-    .shop-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      background: var(--c-bg);
-      border-radius: var(--radius-md);
-      padding: 14px 10px;
-      text-align: center;
-      border: 3px solid transparent;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .shop-item:hover {
-      transform: translateY(-2px);
-    }
-
-    .shop-item.is-selected {
-      border-color: var(--c-pink-strong);
-      background: #fff;
-    }
-
-    .shop-item-icon {
-      font-size: 2.4rem;
-    }
-
-    .shop-item-name {
-      font-family: var(--font-head);
-      font-weight: 600;
-    }
-
-    .shop-item-price {
-      font-size: 0.9rem;
-      font-weight: 700;
       color: var(--c-text-soft);
     }
 
-    .shop-item .btn-buy {
+    /* Tělo činžovního domu: Levé křídlo | Centrální schodiště | Pravé křídlo */
+    .tenement-building {
       width: 100%;
-      padding: 8px 10px;
-      font-size: 0.9rem;
+      display: grid;
+      grid-template-columns: 1fr 180px 1fr;
+      background: var(--c-brick-dark);
+      border: 8px solid var(--c-brick-dark);
+      border-radius: 6px 6px 18px 18px;
+      box-shadow: var(--shadow-pop);
+      overflow: hidden;
     }
 
-    .shop-item.is-owned .btn-buy {
-      background: var(--c-mint-strong);
+    .tenement-wing {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--c-brick-dark);
+    }
+
+    /* Centrální schodišťová šachta (2 patra + podesta) */
+    .stairwell {
+      background: var(--c-stair-wall);
+      border-left: 6px solid var(--c-brick-dark);
+      border-right: 6px solid var(--c-brick-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .stair-floor {
+      flex: 1;
+      position: relative;
+      border-bottom: 6px solid var(--c-brick-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 8px;
+      overflow: hidden;
+    }
+    .stair-floor:last-child { border-bottom: none; }
+
+    .floor-badge {
+      align-self: center;
+      background: #fff;
+      border: 2px solid var(--c-stair-wood);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--c-text-soft);
+      z-index: 2;
+    }
+
+    /* Dveře do bytů vlevo a vpravo na chodbě */
+    .hallway-doors {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .apt-door {
+      width: 34px;
+      height: 76px;
+      background: #e2b887;
+      border: 3px solid #9e7346;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      position: relative;
+      box-shadow: inset 0 0 0 3px #f3d2aa;
+    }
+    .apt-door::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #6e4b26;
+    }
+    .apt-door.left::after { right: 5px; }
+    .apt-door.right::after { left: 5px; }
+
+    /* Šikmé schodiště uprostřed šachty (jako na výkrese) */
+    .stairs-graphic {
+      position: absolute;
+      inset: 28px 14px 0 14px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stairs-graphic svg {
+      width: 100%;
+      height: 100%;
     }
 
     /* ==========================================================
-       ANIMACE
+       POKOJ V ČINŽOVNÍM DOMĚ
        ========================================================== */
+    .room {
+      position: relative;
+      background: var(--c-card);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease;
+    }
+
+    .room-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; background: var(--c-pink);
+    }
+    .room[data-room-id="2"] .room-header { background: var(--c-sky); }
+    .room[data-room-id="3"] .room-header { background: var(--c-mint); }
+    .room[data-room-id="4"] .room-header { background: var(--c-lilac); }
+
+    .room-name { font-size: 1rem; }
+    .room-owner { font-size: 0.85rem; font-weight: 700; color: var(--c-text); }
+
+    .room-stage {
+      position: relative;
+      height: 215px;
+      background: linear-gradient(to bottom, #fff8fc 0%, #fff8fc 60%, #f5dec3 60%, #ebd0b0 100%);
+      overflow: hidden;
+    }
+    .room-stage::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255, 170, 205, 0.3) 2px, transparent 2.5px);
+      background-size: 20px 20px; pointer-events: none;
+    }
+
+    /* LPS Postavička v pokoji */
+    .pet-slot {
+      position: absolute; left: 50%; bottom: 20%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 3;
+      cursor: pointer;
+    }
+    .pet-avatar {
+      width: 92px; height: 92px;
+      display: flex; align-items: center; justify-content: center;
+      animation: bobbleHead 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.16));
+      transition: transform 0.2s ease;
+    }
+    .pet-avatar svg { width: 100%; height: 100%; }
+    .pet-name {
+      font-family: var(--font-head); font-weight: 600; font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.92); padding: 2px 10px; border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* 7 slotů na nábytek */
+    .furniture-slots { position: absolute; inset: 0; z-index: 2; }
+    .furniture-slot {
+      position: absolute; width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72); border: 2px dashed rgba(155, 123, 247, 0.65);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .furniture-slot:hover { transform: scale(1.1); background: #fff; }
+    .furniture-slot.is-filled { border: 2px solid transparent; background: rgba(255, 255, 255, 0.92); box-shadow: var(--shadow-soft); }
+    .furniture-slot .slot-empty-mark { font-size: 1rem; color: var(--c-lilac-strong); font-family: var(--font-head); font-weight: 700; }
+    .furniture-slot.is-filled .slot-empty-mark { display: none; }
+
+    .furniture-slot[data-furniture-slot="bed"]    { left: 5%;  bottom: 6%; }
+    .furniture-slot[data-furniture-slot="bowl"]   { left: 21%; bottom: 6%; }
+    .furniture-slot[data-furniture-slot="toy"]    { right: 21%; bottom: 6%; }
+    .furniture-slot[data-furniture-slot="rug"]    { right: 5%;  bottom: 6%; }
+    .furniture-slot[data-furniture-slot="window"] { left: 6%;  top: 8%; }
+    .furniture-slot[data-furniture-slot="lamp"]   { right: 6%; top: 8%; }
+    .furniture-slot[data-furniture-slot="decor"]  { left: 50%; top: 6%; transform: translateX(-50%); }
+
+    /* Potřeby */
+    .needs { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 12px; background: #fff; }
+    .need { display: grid; grid-template-columns: 24px 1fr 36px; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .need-value { text-align: right; color: var(--c-text-soft); }
+    .need[data-need="hunger"] .progress-fill { background: linear-gradient(90deg, #ffd08a, #ff9f6b); }
+    .need[data-need="fun"] .progress-fill    { background: linear-gradient(90deg, #ffc6e0, #ff8fc1); }
+    .need[data-need="energy"] .progress-fill { background: linear-gradient(90deg, #c6e7ff, #74b9ff); }
+
+    /* Zamčený pokoj */
+    .room.is-locked .room-stage, .room.is-locked .needs { filter: grayscale(0.85) brightness(0.92); opacity: 0.55; }
+    .lock-overlay {
+      position: absolute; inset: 0; z-index: 6; display: none;
+      flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(3px); text-align: center; padding: 16px;
+    }
+    .room.is-locked .lock-overlay { display: flex; }
+
+    /* ==========================================================
+       MODÁLNÍ OKNA (O HŘE, ÚKOLY, OBCHOD, MINIHRY POU)
+       ========================================================== */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 100; background: rgba(74, 63, 92, 0.55);
+      display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(4px);
+    }
+    .modal {
+      background: var(--c-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+      width: min(580px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      animation: pop-in 0.22s ease-out;
+    }
+    .modal-wide { width: min(760px, 100%); }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 20px; background: linear-gradient(90deg, var(--c-pink), var(--c-lilac));
+    }
+    .modal-title { font-size: 1.4rem; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-footer { padding: 12px 20px 18px; display: flex; justify-content: flex-end; gap: 10px; }
+
+    /* Karty úkolů + tlačítko Hrát minihru */
+    .quests-list { display: flex; flex-direction: column; gap: 12px; }
+    .quest-card {
+      display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px;
+      background: var(--c-bg); border-radius: var(--radius-md); padding: 12px 14px;
+    }
+    .quest-card.is-completed { background: var(--c-mint); }
+    .quest-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--c-card); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: var(--shadow-soft); }
+    .quest-body { display: flex; flex-direction: column; gap: 5px; }
+    .quest-title { font-size: 1.05rem; }
+    .quest-desc { font-size: 0.88rem; color: var(--c-text-soft); }
+    .progress-row { display: flex; align-items: center; gap: 8px; }
+    .progress-text { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+    .quest-reward { font-size: 0.88rem; font-weight: 700; color: var(--c-lilac-strong); }
+    .quest-actions { display: flex; flex-direction: column; gap: 6px; }
+    .quest-actions .btn { padding: 8px 14px; font-size: 0.88rem; white-space: nowrap; }
+
+    /* Plátno pro minihru ve stylu POU */
+    .minigame-hud {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--c-lemon); padding: 10px 16px; border-radius: var(--radius-md);
+      font-family: var(--font-head); font-weight: 700; font-size: 1.1rem;
+    }
+    .minigame-canvas-wrap {
+      position: relative; width: 100%; border-radius: var(--radius-md); overflow: hidden;
+      border: 4px solid var(--c-lilac); background: linear-gradient(180deg, #dff3ff 0%, #fff6fa 100%);
+    }
+    #minigame-canvas { display: block; width: 100%; height: 340px; touch-action: none; cursor: pointer; }
+    .minigame-hint { text-align: center; font-size: 0.92rem; color: var(--c-text-soft); font-weight: 600; }
+
+    /* Obchod */
+    .shop-target { background: var(--c-lemon); border-radius: var(--radius-md); padding: 10px 14px; font-weight: 700; text-align: center; }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+    .shop-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      background: var(--c-bg); border-radius: var(--radius-md); padding: 12px 10px; text-align: center;
+    }
+    .shop-item-icon { font-size: 2.2rem; }
+    .shop-item-name { font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; }
+    .shop-item-price { font-size: 0.88rem; font-weight: 700; color: var(--c-text-soft); }
+    .shop-item .btn-buy { width: 100%; padding: 7px 10px; font-size: 0.88rem; }
+    .shop-item.is-owned .btn-buy { background: var(--c-mint-strong); }
+
+    /* Animace typické pro LPS figurky (kývání hlavičkou) */
+    @keyframes bobbleHead {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2.5deg) translateY(-5px); }
+    }
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-8px); }
     }
-
     @keyframes pop-in {
-      from { transform: scale(0.9); opacity: 0; }
+      from { transform: scale(0.92); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* ==========================================================
-       RESPONZIVITA
-       ========================================================== */
-    @media (max-width: 640px) {
-      .screen {
-        padding: 12px;
-      }
-
-      .hud-title {
-        display: none;
-      }
-
-      .room-stage {
-        height: 200px;
-      }
-
-      .pet-avatar {
-        font-size: 3rem;
-      }
-
-      .furniture-slot {
-        width: 38px;
-        height: 38px;
-        font-size: 1.25rem;
-      }
-
-      .modal-header,
-      .modal-body,
-      .modal-footer {
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-
-      .quest-card {
-        grid-template-columns: 44px 1fr;
-      }
-
-      .quest-card .btn-claim {
-        grid-column: 1 / -1;
-        width: 100%;
-      }
-
-      .quest-icon {
-        width: 44px;
-        height: 44px;
-        font-size: 1.4rem;
-      }
+    /* Responzivita pro menší obrazovky */
+    @media (max-width: 820px) {
+      .tenement-roof { grid-template-columns: 1fr 110px 1fr; }
+      .tenement-building { grid-template-columns: 1fr 110px 1fr; }
+      .apt-door { width: 22px; height: 54px; }
+      .room-stage { height: 190px; }
+      .pet-avatar { width: 74px; height: 74px; }
+      .furniture-slot { width: 34px; height: 34px; font-size: 1.15rem; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
-      }
+    @media (max-width: 600px) {
+      .tenement-roof { display: none; }
+      .tenement-building { grid-template-columns: 1fr; }
+      .stairwell { display: none; }
+      .quest-card { grid-template-columns: 44px 1fr; }
+      .quest-actions { grid-column: 1 / -1; flex-direction: row; }
+      .quest-actions .btn { flex: 1; }
     }
   </style>
 </head>
@@ -994,564 +490,320 @@
   <div id="app">
 
     <!-- ========================================================
-         SEKCE: ÚVODNÍ MENU
+         ÚVODNÍ MENU
          ======================================================== -->
     <section id="screen-main-menu" class="screen" data-screen="main-menu">
       <div class="logo">
-        <div class="logo-paw emoji" aria-hidden="true">🐾</div>
-        <h1 class="game-title">Littlest Pet Shop:<br />Domeček snů</h1>
-        <p class="game-subtitle">Postarej se o mazlíčky a zařiď jim pokojíček!</p>
+        <div class="logo-paw" aria-hidden="true">🐾</div>
+        <h1 class="game-title">Littlest Pet Shop:<br />Činžovní domeček snů</h1>
+        <p class="game-subtitle">Postarej se o postavičky, hraj minihry a zařiď jim byty!</p>
       </div>
 
       <div class="menu-buttons">
-        <button id="btn-play" class="btn btn-primary" type="button">
-          <span class="emoji" aria-hidden="true">▶️</span> Hrát hru
-        </button>
-        <button id="btn-about" class="btn btn-secondary" type="button">
-          <span class="emoji" aria-hidden="true">💡</span> O hře
-        </button>
+        <button id="btn-play" class="btn btn-primary" type="button">▶️ Hrát hru</button>
+        <button id="btn-about" class="btn btn-secondary" type="button">💡 O hře</button>
       </div>
     </section>
 
-
     <!-- ========================================================
-         SEKCE: VÝBĚR ULOŽENÉ POZICE
+         VÝBĚR ULOŽENÉ POZICE (3 SLOTY)
          ======================================================== -->
     <section id="screen-save-slots" class="screen hidden" data-screen="save-slots">
       <header class="screen-header">
-        <button id="btn-back-menu-from-slots" class="btn btn-ghost" type="button">
-          <span class="emoji" aria-hidden="true">⬅️</span> Zpět do menu
-        </button>
+        <button id="btn-back-menu-from-slots" class="btn btn-ghost" type="button">⬅️ Zpět do menu</button>
         <h2 class="screen-title">Vyber si domeček</h2>
         <span></span>
       </header>
 
       <div class="slots-grid">
-
-        <!-- Slot 1 -->
         <article id="slot-1" class="card save-slot" data-slot-id="1" data-state="empty">
           <span class="slot-badge">Slot 1</span>
-
-          <!-- Stav: PRÁZDNÝ SLOT -->
-          <div class="slot-empty" data-slot-empty>
-            <span class="slot-plus" aria-hidden="true">＋</span>
-            <strong>Prázdný slot</strong>
-            <span>Nová hra</span>
-          </div>
-
-          <!-- Stav: ULOŽENÁ HRA -->
-          <div class="slot-saved" data-slot-saved>
+          <div class="slot-empty"><span class="slot-plus">＋</span><strong>Prázdný slot</strong><span>Nová hra</span></div>
+          <div class="slot-saved">
             <div class="slot-saved-header">
-              <div class="slot-avatar emoji" aria-hidden="true" data-slot-avatar>🐶</div>
+              <div class="slot-avatar" data-slot-avatar></div>
               <div>
-                <div class="slot-player-name" data-slot-player-name>Jméno hráče</div>
-                <div class="slot-house-name" data-slot-house-name>Název domečku</div>
+                <div class="slot-player-name" data-slot-player-name>Hráč</div>
+                <div class="slot-house-name" data-slot-house-name>Domeček</div>
               </div>
             </div>
             <div class="slot-stats">
-              <div class="slot-stat">🐾 Mazlíčci<strong data-slot-pets-count>0</strong></div>
+              <div class="slot-stat">🐾 Postavičky<strong data-slot-pets-count>0</strong></div>
               <div class="slot-stat">🪙 Peníze<strong data-slot-coins>0</strong></div>
             </div>
           </div>
-
           <div class="slot-actions">
             <button class="btn btn-primary btn-slot-new" data-slot-id="1" type="button">Nová hra</button>
             <button class="btn btn-secondary btn-slot-load" data-slot-id="1" type="button">Hrát</button>
-            <button class="btn btn-danger btn-slot-delete" data-slot-id="1" type="button" aria-label="Smazat slot 1">🗑️</button>
+            <button class="btn btn-danger btn-slot-delete" data-slot-id="1" type="button">🗑️</button>
           </div>
         </article>
 
-        <!-- Slot 2 -->
         <article id="slot-2" class="card save-slot" data-slot-id="2" data-state="empty">
           <span class="slot-badge">Slot 2</span>
-
-          <div class="slot-empty" data-slot-empty>
-            <span class="slot-plus" aria-hidden="true">＋</span>
-            <strong>Prázdný slot</strong>
-            <span>Nová hra</span>
-          </div>
-
-          <div class="slot-saved" data-slot-saved>
+          <div class="slot-empty"><span class="slot-plus">＋</span><strong>Prázdný slot</strong><span>Nová hra</span></div>
+          <div class="slot-saved">
             <div class="slot-saved-header">
-              <div class="slot-avatar emoji" aria-hidden="true" data-slot-avatar>🐱</div>
+              <div class="slot-avatar" data-slot-avatar></div>
               <div>
-                <div class="slot-player-name" data-slot-player-name>Jméno hráče</div>
-                <div class="slot-house-name" data-slot-house-name>Název domečku</div>
+                <div class="slot-player-name" data-slot-player-name>Hráč</div>
+                <div class="slot-house-name" data-slot-house-name>Domeček</div>
               </div>
             </div>
             <div class="slot-stats">
-              <div class="slot-stat">🐾 Mazlíčci<strong data-slot-pets-count>0</strong></div>
+              <div class="slot-stat">🐾 Postavičky<strong data-slot-pets-count>0</strong></div>
               <div class="slot-stat">🪙 Peníze<strong data-slot-coins>0</strong></div>
             </div>
           </div>
-
           <div class="slot-actions">
             <button class="btn btn-primary btn-slot-new" data-slot-id="2" type="button">Nová hra</button>
             <button class="btn btn-secondary btn-slot-load" data-slot-id="2" type="button">Hrát</button>
-            <button class="btn btn-danger btn-slot-delete" data-slot-id="2" type="button" aria-label="Smazat slot 2">🗑️</button>
+            <button class="btn btn-danger btn-slot-delete" data-slot-id="2" type="button">🗑️</button>
           </div>
         </article>
 
-        <!-- Slot 3 -->
         <article id="slot-3" class="card save-slot" data-slot-id="3" data-state="empty">
           <span class="slot-badge">Slot 3</span>
-
-          <div class="slot-empty" data-slot-empty>
-            <span class="slot-plus" aria-hidden="true">＋</span>
-            <strong>Prázdný slot</strong>
-            <span>Nová hra</span>
-          </div>
-
-          <div class="slot-saved" data-slot-saved>
+          <div class="slot-empty"><span class="slot-plus">＋</span><strong>Prázdný slot</strong><span>Nová hra</span></div>
+          <div class="slot-saved">
             <div class="slot-saved-header">
-              <div class="slot-avatar emoji" aria-hidden="true" data-slot-avatar>🐰</div>
+              <div class="slot-avatar" data-slot-avatar></div>
               <div>
-                <div class="slot-player-name" data-slot-player-name>Jméno hráče</div>
-                <div class="slot-house-name" data-slot-house-name>Název domečku</div>
+                <div class="slot-player-name" data-slot-player-name>Hráč</div>
+                <div class="slot-house-name" data-slot-house-name>Domeček</div>
               </div>
             </div>
             <div class="slot-stats">
-              <div class="slot-stat">🐾 Mazlíčci<strong data-slot-pets-count>0</strong></div>
+              <div class="slot-stat">🐾 Postavičky<strong data-slot-pets-count>0</strong></div>
               <div class="slot-stat">🪙 Peníze<strong data-slot-coins>0</strong></div>
             </div>
           </div>
-
           <div class="slot-actions">
             <button class="btn btn-primary btn-slot-new" data-slot-id="3" type="button">Nová hra</button>
             <button class="btn btn-secondary btn-slot-load" data-slot-id="3" type="button">Hrát</button>
-            <button class="btn btn-danger btn-slot-delete" data-slot-id="3" type="button" aria-label="Smazat slot 3">🗑️</button>
+            <button class="btn btn-danger btn-slot-delete" data-slot-id="3" type="button">🗑️</button>
           </div>
         </article>
-
       </div>
     </section>
 
-
     <!-- ========================================================
-         SEKCE: HERNÍ OBRAZOVKA – DOMEČEK
+         HERNÍ OBRAZOVKA – ČINŽOVNÍ DŮM (2 POKOJE VLEVO, SCHODY, 2 VPRAVO)
          ======================================================== -->
     <section id="screen-game" class="screen hidden" data-screen="game">
-
-      <!-- HUD: horní lišta -->
       <header class="hud" id="hud">
         <div class="hud-left">
-          <span class="hud-title">🏠 Můj domeček</span>
-          <div id="currency-display" class="currency" aria-live="polite">
-            <span class="currency-icon emoji" aria-hidden="true">🪙</span>
-            <span id="currency-amount" data-currency-amount>0</span>
+          <span class="hud-title">🏠 Můj činžáček</span>
+          <div id="currency-display" class="currency">
+            <span>🪙</span>
+            <span id="currency-amount">0</span>
           </div>
         </div>
 
         <div class="hud-right">
-          <button id="btn-open-quests" class="btn btn-secondary" type="button">
-            <span class="emoji" aria-hidden="true">📋</span> Úkoly
-          </button>
-          <button id="btn-open-shop" class="btn btn-primary" type="button">
-            <span class="emoji" aria-hidden="true">🛍️</span> Obchod
-          </button>
-          <button id="btn-save-exit" class="btn btn-ghost" type="button" aria-label="Uložit a zpět do menu">
-            <span class="emoji" aria-hidden="true">💾</span> Uložit a odejít
-          </button>
+          <button id="btn-open-quests" class="btn btn-secondary" type="button">🎮 Úkoly & Minihry</button>
+          <button id="btn-open-shop" class="btn btn-primary" type="button">🛍️ Obchod</button>
+          <button id="btn-save-exit" class="btn btn-ghost" type="button">💾 Uložit a odejít</button>
         </div>
       </header>
 
-      <!-- STŘED: řez domem (mřížka 2x3) -->
-      <main id="house-container" class="house-container" data-house>
+      <!-- Řez činžovním domem -->
+      <main id="house-container" class="tenement-wrapper">
 
-        <!-- Pokoj 1 (odemčený, obsazený) -->
-        <article class="room" data-room-id="1" data-room-index="0" data-locked="false">
-          <header class="room-header">
-            <h3 class="room-name">Pokoj 1</h3>
-            <span class="room-owner" data-room-owner>🐶 Pejsek</span>
-          </header>
+        <!-- Střecha s podkrovím, komínem a terasou jako na výkrese -->
+        <div class="tenement-roof" aria-hidden="true">
+          <div class="roof-gable">Podkroví</div>
+          <div class="roof-chimney">LPS</div>
+          <div class="roof-terrace">Střešní terasa</div>
+        </div>
 
-          <div class="room-stage">
-            <div class="furniture-slots">
-              <button class="furniture-slot" data-furniture-slot="bed" data-room-id="1" type="button" aria-label="Pelíšek">
-                <span class="furniture-icon emoji" data-furniture-icon>🛏️</span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="1" type="button" aria-label="Miska na jídlo">
-                <span class="furniture-icon emoji" data-furniture-icon>🥣</span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="toy" data-room-id="1" type="button" aria-label="Hračka">
-                <span class="furniture-icon emoji" data-furniture-icon>🧸</span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="rug" data-room-id="1" type="button" aria-label="Tapeta nebo koberec">
-                <span class="furniture-icon emoji" data-furniture-icon>🎨</span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="window" data-room-id="1" type="button" aria-label="Okno">
-                <span class="furniture-icon emoji" data-furniture-icon>🪟</span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="1" type="button" aria-label="Lampička">
-                <span class="furniture-icon emoji" data-furniture-icon>💡</span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="decor" data-room-id="1" type="button" aria-label="Dekorace">
-                <span class="furniture-icon emoji" data-furniture-icon>🪴</span><span class="slot-empty-mark">+</span>
-              </button>
+        <!-- Budova: Levé křídlo (2 pokoje) | Centrální schodiště | Pravé křídlo (2 pokoje) -->
+        <div class="tenement-building">
+
+          <!-- LEVÉ KŘÍDLO (Pokoj 2 nahoře vlevo, Pokoj 1 dole vlevo) -->
+          <div class="tenement-wing wing-left">
+
+            <!-- Pokoj 2 (2. patro vlevo) -->
+            <article class="room" data-room-id="2" data-locked="false">
+              <header class="room-header">
+                <h3 class="room-name">2. patro vlevo</h3>
+                <span class="room-owner" data-room-owner>Volný byt</span>
+              </header>
+              <div class="room-stage">
+                <div class="furniture-slots">
+                  <button class="furniture-slot" data-furniture-slot="bed" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="toy" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="rug" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="window" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="decor" data-room-id="2" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                </div>
+                <div class="pet-slot" data-pet-slot data-room-id="2">
+                  <div class="pet-avatar" data-pet-avatar></div>
+                  <span class="pet-name" data-pet-name>Volný pokoj</span>
+                </div>
+              </div>
+              <div class="needs">
+                <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+                <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+                <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+              </div>
+            </article>
+
+            <!-- Pokoj 1 (1. patro vlevo - startovní) -->
+            <article class="room" data-room-id="1" data-locked="false">
+              <header class="room-header">
+                <h3 class="room-name">1. patro vlevo</h3>
+                <span class="room-owner" data-room-owner>Pejsek</span>
+              </header>
+              <div class="room-stage">
+                <div class="furniture-slots">
+                  <button class="furniture-slot" data-furniture-slot="bed" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="toy" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="rug" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="window" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="decor" data-room-id="1" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                </div>
+                <div class="pet-slot" data-pet-slot data-room-id="1">
+                  <div class="pet-avatar" data-pet-avatar></div>
+                  <span class="pet-name" data-pet-name>Pejsek</span>
+                </div>
+              </div>
+              <div class="needs">
+                <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>100</span></div>
+                <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>100</span></div>
+                <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>100</span></div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- CENTRÁLNÍ SCHODIŠTĚ UPROSTŘED DOMU -->
+          <div class="stairwell" aria-hidden="true">
+            <!-- 2. patro podesta -->
+            <div class="stair-floor">
+              <span class="floor-badge">II. PATRO</span>
+              <div class="stairs-graphic">
+                <svg viewBox="0 0 120 180" preserveAspectRatio="none">
+                  <line x1="10" y1="175" x2="110" y2="90" stroke="#c89d74" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="110" y1="90" x2="10" y2="10" stroke="#c89d74" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="10" y1="145" x2="110" y2="60" stroke="#9e7346" stroke-width="3"/>
+                  <line x1="110" y1="60" x2="10" y2="-15" stroke="#9e7346" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="hallway-doors">
+                <div class="apt-door left"></div>
+                <div class="apt-door right"></div>
+              </div>
             </div>
 
-            <div class="pet-slot" data-pet-slot data-room-id="1">
-              <span class="pet-avatar emoji" data-pet-avatar aria-hidden="true">🐶</span>
-              <span class="pet-name" data-pet-name>Pejsek</span>
+            <!-- 1. patro podesta -->
+            <div class="stair-floor">
+              <span class="floor-badge">I. PATRO</span>
+              <div class="stairs-graphic">
+                <svg viewBox="0 0 120 180" preserveAspectRatio="none">
+                  <line x1="10" y1="175" x2="110" y2="90" stroke="#c89d74" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="110" y1="90" x2="10" y2="10" stroke="#c89d74" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="10" y1="145" x2="110" y2="60" stroke="#9e7346" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="hallway-doors">
+                <div class="apt-door left"></div>
+                <div class="apt-door right"></div>
+              </div>
             </div>
           </div>
 
-          <div class="needs">
-            <div class="need" data-need="hunger">
-              <span class="need-icon emoji" aria-hidden="true">🍖</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:100%"></div></div>
-              <span class="need-value" data-need-value>100</span>
-            </div>
-            <div class="need" data-need="fun">
-              <span class="need-icon emoji" aria-hidden="true">🎈</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:100%"></div></div>
-              <span class="need-value" data-need-value>100</span>
-            </div>
-            <div class="need" data-need="energy">
-              <span class="need-icon emoji" aria-hidden="true">✨</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:100%"></div></div>
-              <span class="need-value" data-need-value>100</span>
-            </div>
-          </div>
-        </article>
+          <!-- PRAVÉ KŘÍDLO (Pokoj 4 nahoře vpravo, Pokoj 3 dole vpravo) -->
+          <div class="tenement-wing wing-right">
 
-        <!-- Pokoj 2 (odemčený, prázdný) -->
-        <article class="room" data-room-id="2" data-room-index="1" data-locked="false">
-          <header class="room-header">
-            <h3 class="room-name">Pokoj 2</h3>
-            <span class="room-owner" data-room-owner>Volný pokoj</span>
-          </header>
+            <!-- Pokoj 4 (2. patro vpravo - zamčený) -->
+            <article class="room is-locked" data-room-id="4" data-locked="true">
+              <header class="room-header">
+                <h3 class="room-name">2. patro vpravo</h3>
+                <span class="room-owner" data-room-owner>Zamčeno</span>
+              </header>
+              <div class="room-stage">
+                <div class="furniture-slots">
+                  <button class="furniture-slot" data-furniture-slot="bed" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="toy" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="rug" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="window" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="decor" data-room-id="4" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                </div>
+                <div class="pet-slot" data-pet-slot data-room-id="4">
+                  <div class="pet-avatar" data-pet-avatar></div>
+                  <span class="pet-name" data-pet-name>Volný pokoj</span>
+                </div>
+              </div>
+              <div class="needs">
+                <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+                <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+                <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+              </div>
+              <div class="lock-overlay">
+                <span style="font-size:2.4rem">🔒</span>
+                <strong>Byt je zamčený</strong>
+                <button class="btn btn-secondary btn-unlock-room" data-room-id="4" type="button">Odemknout za 🪙 250</button>
+              </div>
+            </article>
 
-          <div class="room-stage">
-            <div class="furniture-slots">
-              <button class="furniture-slot" data-furniture-slot="bed" data-room-id="2" type="button" aria-label="Pelíšek">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="2" type="button" aria-label="Miska na jídlo">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="toy" data-room-id="2" type="button" aria-label="Hračka">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="rug" data-room-id="2" type="button" aria-label="Tapeta nebo koberec">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="window" data-room-id="2" type="button" aria-label="Okno">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="2" type="button" aria-label="Lampička">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="decor" data-room-id="2" type="button" aria-label="Dekorace">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-            </div>
+            <!-- Pokoj 3 (1. patro vpravo - zamčený) -->
+            <article class="room is-locked" data-room-id="3" data-locked="true">
+              <header class="room-header">
+                <h3 class="room-name">1. patro vpravo</h3>
+                <span class="room-owner" data-room-owner>Zamčeno</span>
+              </header>
+              <div class="room-stage">
+                <div class="furniture-slots">
+                  <button class="furniture-slot" data-furniture-slot="bed" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="toy" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="rug" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="window" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                  <button class="furniture-slot" data-furniture-slot="decor" data-room-id="3" type="button"><span data-furniture-icon></span><span class="slot-empty-mark">+</span></button>
+                </div>
+                <div class="pet-slot" data-pet-slot data-room-id="3">
+                  <div class="pet-avatar" data-pet-avatar></div>
+                  <span class="pet-name" data-pet-name>Volný pokoj</span>
+                </div>
+              </div>
+              <div class="needs">
+                <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+                <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+                <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+              </div>
+              <div class="lock-overlay">
+                <span style="font-size:2.4rem">🔒</span>
+                <strong>Byt je zamčený</strong>
+                <button class="btn btn-secondary btn-unlock-room" data-room-id="3" type="button">Odemknout za 🪙 150</button>
+              </div>
+            </article>
 
-            <div class="pet-slot" data-pet-slot data-room-id="2">
-              <span class="pet-avatar emoji" data-pet-avatar aria-hidden="true"></span>
-              <span class="pet-name" data-pet-name>Žádný mazlíček</span>
-            </div>
-          </div>
-
-          <div class="needs">
-            <div class="need" data-need="hunger">
-              <span class="need-icon emoji" aria-hidden="true">🍖</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="fun">
-              <span class="need-icon emoji" aria-hidden="true">🎈</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="energy">
-              <span class="need-icon emoji" aria-hidden="true">✨</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Pokoj 3 (odemčený, prázdný) -->
-        <article class="room" data-room-id="3" data-room-index="2" data-locked="false">
-          <header class="room-header">
-            <h3 class="room-name">Pokoj 3</h3>
-            <span class="room-owner" data-room-owner>Volný pokoj</span>
-          </header>
-
-          <div class="room-stage">
-            <div class="furniture-slots">
-              <button class="furniture-slot" data-furniture-slot="bed" data-room-id="3" type="button" aria-label="Pelíšek">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="3" type="button" aria-label="Miska na jídlo">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="toy" data-room-id="3" type="button" aria-label="Hračka">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="rug" data-room-id="3" type="button" aria-label="Tapeta nebo koberec">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="window" data-room-id="3" type="button" aria-label="Okno">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="3" type="button" aria-label="Lampička">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="decor" data-room-id="3" type="button" aria-label="Dekorace">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-            </div>
-
-            <div class="pet-slot" data-pet-slot data-room-id="3">
-              <span class="pet-avatar emoji" data-pet-avatar aria-hidden="true"></span>
-              <span class="pet-name" data-pet-name>Žádný mazlíček</span>
-            </div>
           </div>
 
-          <div class="needs">
-            <div class="need" data-need="hunger">
-              <span class="need-icon emoji" aria-hidden="true">🍖</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="fun">
-              <span class="need-icon emoji" aria-hidden="true">🎈</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="energy">
-              <span class="need-icon emoji" aria-hidden="true">✨</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Pokoj 4 (ZAMČENÝ – k odemknutí) -->
-        <article class="room is-locked" data-room-id="4" data-room-index="3" data-locked="true">
-          <header class="room-header">
-            <h3 class="room-name">Pokoj 4</h3>
-            <span class="room-owner" data-room-owner>Zamčeno</span>
-          </header>
-
-          <div class="room-stage">
-            <div class="furniture-slots">
-              <button class="furniture-slot" data-furniture-slot="bed" data-room-id="4" type="button" aria-label="Pelíšek">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="4" type="button" aria-label="Miska na jídlo">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="toy" data-room-id="4" type="button" aria-label="Hračka">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="rug" data-room-id="4" type="button" aria-label="Tapeta nebo koberec">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="window" data-room-id="4" type="button" aria-label="Okno">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="4" type="button" aria-label="Lampička">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="decor" data-room-id="4" type="button" aria-label="Dekorace">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-            </div>
-
-            <div class="pet-slot" data-pet-slot data-room-id="4">
-              <span class="pet-avatar emoji" data-pet-avatar aria-hidden="true"></span>
-              <span class="pet-name" data-pet-name>Žádný mazlíček</span>
-            </div>
-          </div>
-
-          <div class="needs">
-            <div class="need" data-need="hunger">
-              <span class="need-icon emoji" aria-hidden="true">🍖</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="fun">
-              <span class="need-icon emoji" aria-hidden="true">🎈</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="energy">
-              <span class="need-icon emoji" aria-hidden="true">✨</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-          </div>
-
-          <div class="lock-overlay" data-lock-overlay>
-            <span class="lock-icon emoji" aria-hidden="true">🔒</span>
-            <p class="lock-text">Pokoj je zamčený</p>
-            <button class="btn btn-secondary btn-unlock-room" data-room-id="4" data-unlock-cost="150" type="button">
-              Odemknout za <span class="emoji" aria-hidden="true">🪙</span> 150
-            </button>
-          </div>
-        </article>
-
-        <!-- Pokoj 5 (ZAMČENÝ) -->
-        <article class="room is-locked" data-room-id="5" data-room-index="4" data-locked="true">
-          <header class="room-header">
-            <h3 class="room-name">Pokoj 5</h3>
-            <span class="room-owner" data-room-owner>Zamčeno</span>
-          </header>
-
-          <div class="room-stage">
-            <div class="furniture-slots">
-              <button class="furniture-slot" data-furniture-slot="bed" data-room-id="5" type="button" aria-label="Pelíšek">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="5" type="button" aria-label="Miska na jídlo">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="toy" data-room-id="5" type="button" aria-label="Hračka">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="rug" data-room-id="5" type="button" aria-label="Tapeta nebo koberec">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="window" data-room-id="5" type="button" aria-label="Okno">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="5" type="button" aria-label="Lampička">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="decor" data-room-id="5" type="button" aria-label="Dekorace">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-            </div>
-
-            <div class="pet-slot" data-pet-slot data-room-id="5">
-              <span class="pet-avatar emoji" data-pet-avatar aria-hidden="true"></span>
-              <span class="pet-name" data-pet-name>Žádný mazlíček</span>
-            </div>
-          </div>
-
-          <div class="needs">
-            <div class="need" data-need="hunger">
-              <span class="need-icon emoji" aria-hidden="true">🍖</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="fun">
-              <span class="need-icon emoji" aria-hidden="true">🎈</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="energy">
-              <span class="need-icon emoji" aria-hidden="true">✨</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-          </div>
-
-          <div class="lock-overlay" data-lock-overlay>
-            <span class="lock-icon emoji" aria-hidden="true">🔒</span>
-            <p class="lock-text">Pokoj je zamčený</p>
-            <button class="btn btn-secondary btn-unlock-room" data-room-id="5" data-unlock-cost="300" type="button">
-              Odemknout za <span class="emoji" aria-hidden="true">🪙</span> 300
-            </button>
-          </div>
-        </article>
-
-        <!-- Pokoj 6 (ZAMČENÝ) -->
-        <article class="room is-locked" data-room-id="6" data-room-index="5" data-locked="true">
-          <header class="room-header">
-            <h3 class="room-name">Pokoj 6</h3>
-            <span class="room-owner" data-room-owner>Zamčeno</span>
-          </header>
-
-          <div class="room-stage">
-            <div class="furniture-slots">
-              <button class="furniture-slot" data-furniture-slot="bed" data-room-id="6" type="button" aria-label="Pelíšek">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="bowl" data-room-id="6" type="button" aria-label="Miska na jídlo">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="toy" data-room-id="6" type="button" aria-label="Hračka">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="rug" data-room-id="6" type="button" aria-label="Tapeta nebo koberec">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="window" data-room-id="6" type="button" aria-label="Okno">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="lamp" data-room-id="6" type="button" aria-label="Lampička">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-              <button class="furniture-slot" data-furniture-slot="decor" data-room-id="6" type="button" aria-label="Dekorace">
-                <span class="furniture-icon emoji" data-furniture-icon></span><span class="slot-empty-mark">+</span>
-              </button>
-            </div>
-
-            <div class="pet-slot" data-pet-slot data-room-id="6">
-              <span class="pet-avatar emoji" data-pet-avatar aria-hidden="true"></span>
-              <span class="pet-name" data-pet-name>Žádný mazlíček</span>
-            </div>
-          </div>
-
-          <div class="needs">
-            <div class="need" data-need="hunger">
-              <span class="need-icon emoji" aria-hidden="true">🍖</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="fun">
-              <span class="need-icon emoji" aria-hidden="true">🎈</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-            <div class="need" data-need="energy">
-              <span class="need-icon emoji" aria-hidden="true">✨</span>
-              <div class="progress"><div class="progress-fill" data-need-bar style="width:0%"></div></div>
-              <span class="need-value" data-need-value>0</span>
-            </div>
-          </div>
-
-          <div class="lock-overlay" data-lock-overlay>
-            <span class="lock-icon emoji" aria-hidden="true">🔒</span>
-            <p class="lock-text">Pokoj je zamčený</p>
-            <button class="btn btn-secondary btn-unlock-room" data-room-id="6" data-unlock-cost="500" type="button">
-              Odemknout za <span class="emoji" aria-hidden="true">🪙</span> 500
-            </button>
-          </div>
-        </article>
-
+        </div>
       </main>
     </section>
 
-
     <!-- ========================================================
-         SEKCE: MODÁLNÍ OKNO – O HŘE
+         MODÁLNÍ OKNO – O HŘE
          ======================================================== -->
-    <div id="modal-about" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="about-title" data-modal="about">
+    <div id="modal-about" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="about">
       <div class="modal">
         <header class="modal-header">
-          <h2 id="about-title" class="modal-title">O hře</h2>
-          <button class="btn-icon" data-modal-close="about" type="button" aria-label="Zavřít">✖️</button>
+          <h2 class="modal-title">O hře</h2>
+          <button class="btn-icon" data-modal-close="about" type="button">✖️</button>
         </header>
         <div class="modal-body">
-          <p class="about-text">
-            Vítej v <strong>Littlest Pet Shop: Domeček snů</strong>! Tvým úkolem je starat se o roztomilé
-            mazlíčky, krmit je, hrát si s nimi a udržovat je šťastné a zdravé.
-          </p>
-          <p class="about-text">
-            Ve svém domečku máš několik pokojíčků. Každý pokoj patří jednomu mazlíčkovi, který
-            potřebuje pozornost. Za splněné úkoly získávej peníze a nové kamarády a své pokoje
-            zařizuj pelíšky, miskami, hračkami, tapetami, okny, lampičkami a dekoracemi.
-          </p>
-          <div class="about-list">
-            <div class="about-item"><span class="emoji" aria-hidden="true">🍖</span>Péče a krmení</div>
-            <div class="about-item"><span class="emoji" aria-hidden="true">🛋️</span>Zařizování pokojů</div>
-            <div class="about-item"><span class="emoji" aria-hidden="true">📋</span>Plnění úkolů</div>
-          </div>
+          <p>Vítej v <strong>Littlest Pet Shop: Činžovní domeček snů</strong>! Staráš se o roztomilé figurky LPS s velkýma očima ve svém čtyřpokojovém činžáčku se schodištěm uprostřed.</p>
+          <p>Plň <strong>5 typů úkolů pomocí zábavných miniher</strong> (jako ve hře POU), vydělávej peníze, odemykej nové postavičky a vybavuj byty 7 druhy nábytku!</p>
         </div>
         <footer class="modal-footer">
           <button class="btn btn-primary" data-modal-close="about" type="button">Rozumím!</button>
@@ -1559,203 +811,167 @@
       </div>
     </div>
 
-
     <!-- ========================================================
-         SEKCE: MODÁLNÍ OKNO – ÚKOLY
+         MODÁLNÍ OKNO – ÚKOLY & MINIHERNA (POU STYL)
          ======================================================== -->
-    <div id="modal-quests" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quests-title" data-modal="quests">
+    <div id="modal-quests" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="quests">
       <div class="modal modal-wide">
         <header class="modal-header">
-          <h2 id="quests-title" class="modal-title">📋 Úkoly</h2>
-          <button class="btn-icon" data-modal-close="quests" type="button" aria-label="Zavřít">✖️</button>
+          <h2 class="modal-title">🎮 Úkoly a Minihry</h2>
+          <button class="btn-icon" data-modal-close="quests" type="button">✖️</button>
         </header>
-
         <div class="modal-body">
           <div class="quests-list" id="quests-list">
 
-            <!-- Úkol 1: Denní péče -->
-            <article class="quest-card" data-quest-id="daily-care" data-quest-type="1">
-              <div class="quest-icon emoji" aria-hidden="true">🧼</div>
+            <!-- Úkol 1: Minihra Koupel / Bublinky -->
+            <article class="quest-card" data-quest-id="daily-care">
+              <div class="quest-icon">🧼</div>
               <div class="quest-body">
-                <h3 class="quest-title">1. Denní péče</h3>
-                <p class="quest-desc">Postarej se o každého mazlíčka každý den.</p>
+                <h3 class="quest-title">1. Bublinková koupel (Minihra)</h3>
+                <p class="quest-desc">Praskej mýdlové bubliny kolem mazlíčka! Nasbírej 15 bodů.</p>
                 <div class="progress-row">
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
-                  <span class="progress-text" data-progress-text>0 / 3</span>
+                  <span class="progress-text" data-progress-text>0 / 15</span>
                 </div>
-                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="50">
-                  Odměna: <span class="emoji" aria-hidden="true">🪙</span> 50
-                </div>
+                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="60">Odměna: 🪙 60</div>
               </div>
-              <button class="btn btn-primary btn-claim" data-quest-id="daily-care" type="button" disabled>Vyzvednout odměnu</button>
+              <div class="quest-actions">
+                <button class="btn btn-secondary btn-play-minigame" data-minigame="bubbles" type="button">▶️ Hrát</button>
+                <button class="btn btn-primary btn-claim" data-quest-id="daily-care" type="button" disabled>Vyzvednout</button>
+              </div>
             </article>
 
-            <!-- Úkol 2: Krmení -->
-            <article class="quest-card" data-quest-id="feeding" data-quest-type="2">
-              <div class="quest-icon emoji" aria-hidden="true">🍪</div>
+            <!-- Úkol 2: Minihra Chytání dobrot (Food Drop jako v POU) -->
+            <article class="quest-card" data-quest-id="feeding">
+              <div class="quest-icon">🍓</div>
               <div class="quest-body">
-                <h3 class="quest-title">2. Krmení</h3>
-                <p class="quest-desc">Nakrmi své mazlíčky a udrž jejich hlad na dobré úrovni.</p>
+                <h3 class="quest-title">2. Padající dobroty (Minihra)</h3>
+                <p class="quest-desc">Chytej dobrůtky do pusinky (pozor na papričky!). Nasbírej 15 bodů.</p>
                 <div class="progress-row">
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
-                  <span class="progress-text" data-progress-text>0 / 5</span>
+                  <span class="progress-text" data-progress-text>0 / 15</span>
                 </div>
-                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="80">
-                  Odměna: <span class="emoji" aria-hidden="true">🪙</span> 80
-                </div>
+                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="80">Odměna: 🪙 80</div>
               </div>
-              <button class="btn btn-primary btn-claim" data-quest-id="feeding" type="button" disabled>Vyzvednout odměnu</button>
+              <div class="quest-actions">
+                <button class="btn btn-secondary btn-play-minigame" data-minigame="food-drop" type="button">▶️ Hrát</button>
+                <button class="btn btn-primary btn-claim" data-quest-id="feeding" type="button" disabled>Vyzvednout</button>
+              </div>
             </article>
 
-            <!-- Úkol 3: Hraní si -->
-            <article class="quest-card" data-quest-id="playtime" data-quest-type="3">
-              <div class="quest-icon emoji" aria-hidden="true">🎾</div>
+            <!-- Úkol 3: Minihra Odrážení míčku (Pet Bounce) -->
+            <article class="quest-card" data-quest-id="playtime">
+              <div class="quest-icon">⚽</div>
               <div class="quest-body">
-                <h3 class="quest-title">3. Hraní si</h3>
-                <p class="quest-desc">Hraj si se svými mazlíčky a rozveselit je.</p>
+                <h3 class="quest-title">3. Pinkání s míčkem (Minihra)</h3>
+                <p class="quest-desc">Nenech míček spadnout na zem! Odraz ho alespoň 12krát.</p>
                 <div class="progress-row">
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
-                  <span class="progress-text" data-progress-text>0 / 5</span>
+                  <span class="progress-text" data-progress-text>0 / 12</span>
                 </div>
-                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="80">
-                  Odměna: <span class="emoji" aria-hidden="true">🪙</span> 80
-                </div>
+                <div class="quest-reward" data-reward data-reward-type="coins" data-reward-amount="90">Odměna: 🪙 90</div>
               </div>
-              <button class="btn btn-primary btn-claim" data-quest-id="playtime" type="button" disabled>Vyzvednout odměnu</button>
+              <div class="quest-actions">
+                <button class="btn btn-secondary btn-play-minigame" data-minigame="ball-bounce" type="button">▶️ Hrát</button>
+                <button class="btn btn-primary btn-claim" data-quest-id="playtime" type="button" disabled>Vyzvednout</button>
+              </div>
             </article>
 
-            <!-- Úkol 4: Zařizování pokoje -->
-            <article class="quest-card" data-quest-id="decorate" data-quest-type="4">
-              <div class="quest-icon emoji" aria-hidden="true">🛋️</div>
+            <!-- Úkol 4: Zařizování bytu -->
+            <article class="quest-card" data-quest-id="decorate">
+              <div class="quest-icon">🛋️</div>
               <div class="quest-body">
                 <h3 class="quest-title">4. Zařizování pokoje</h3>
-                <p class="quest-desc">Vybav pokoje nábytkem. Odměna za nového mazlíčka!</p>
+                <p class="quest-desc">Kup 7 kusů nábytku a získej novou LPS postavičku (Kočičku)!</p>
                 <div class="progress-row">
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
                   <span class="progress-text" data-progress-text>0 / 7</span>
                 </div>
-                <div class="quest-reward" data-reward data-reward-type="pet" data-reward-amount="1">
-                  Odměna: <span class="emoji" aria-hidden="true">🐰</span> Nový mazlíček
-                </div>
+                <div class="quest-reward" data-reward data-reward-type="pet" data-reward-amount="1">Odměna: Nová postavička LPS</div>
               </div>
-              <button class="btn btn-primary btn-claim" data-quest-id="decorate" type="button" disabled>Vyzvednout odměnu</button>
+              <div class="quest-actions">
+                <button class="btn btn-primary btn-claim" data-quest-id="decorate" type="button" disabled>Vyzvednout</button>
+              </div>
             </article>
 
-            <!-- Úkol 5: Speciální výzva -->
-            <article class="quest-card" data-quest-id="special" data-quest-type="5">
-              <div class="quest-icon emoji" aria-hidden="true">🌟</div>
+            <!-- Úkol 5: Minihra Skákání do nebe (Sky Jump jako v POU) -->
+            <article class="quest-card" data-quest-id="special">
+              <div class="quest-icon">🌟</div>
               <div class="quest-body">
-                <h3 class="quest-title">5. Speciální výzva</h3>
-                <p class="quest-desc">Splň všechny ostatní úkoly a odemkni vzácného mazlíčka.</p>
+                <h3 class="quest-title">5. Skákání do oblak (Speciální výzva)</h3>
+                <p class="quest-desc">Vyskákej po obláčcích co nejvýš (15 skoků) a odemkni vzácnou Lištičku!</p>
                 <div class="progress-row">
                   <div class="progress"><div class="progress-fill" data-progress-fill></div></div>
-                  <span class="progress-text" data-progress-text>0 / 4</span>
+                  <span class="progress-text" data-progress-text>0 / 15</span>
                 </div>
-                <div class="quest-reward" data-reward data-reward-type="pet" data-reward-amount="1">
-                  Odměna: <span class="emoji" aria-hidden="true">🦊</span> Vzácný mazlíček
-                </div>
+                <div class="quest-reward" data-reward data-reward-type="pet" data-reward-amount="1">Odměna: Vzácná postavička LPS</div>
               </div>
-              <button class="btn btn-primary btn-claim" data-quest-id="special" type="button" disabled>Vyzvednout odměnu</button>
+              <div class="quest-actions">
+                <button class="btn btn-secondary btn-play-minigame" data-minigame="sky-jump" type="button">▶️ Hrát</button>
+                <button class="btn btn-primary btn-claim" data-quest-id="special" type="button" disabled>Vyzvednout</button>
+              </div>
             </article>
 
           </div>
         </div>
       </div>
     </div>
-
 
     <!-- ========================================================
-         SEKCE: MODÁLNÍ OKNO – OBCHOD / VYBAVENÍ POKOJE
+         MODÁLNÍ OKNO – AKTIVNÍ MINIHRA (POU STYL)
          ======================================================== -->
-    <div id="modal-shop" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title" data-modal="shop">
+    <div id="modal-minigame" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="minigame">
+      <div class="modal">
+        <header class="modal-header">
+          <h2 id="minigame-title" class="modal-title">Minihra</h2>
+          <button id="btn-close-minigame" class="btn-icon" type="button">✖️</button>
+        </header>
+        <div class="modal-body">
+          <div class="minigame-hud">
+            <span>Skóre: <strong id="minigame-score">0</strong></span>
+            <span>Čas: <strong id="minigame-time">20</strong>s</span>
+          </div>
+          <div class="minigame-canvas-wrap">
+            <canvas id="minigame-canvas" width="520" height="340"></canvas>
+          </div>
+          <p id="minigame-hint" class="minigame-hint">Pohybuj myší nebo prstem po ploše!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODÁLNÍ OKNO – OBCHOD (7 DRUHŮ NÁBYTKU)
+         ======================================================== -->
+    <div id="modal-shop" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="shop">
       <div class="modal modal-wide">
         <header class="modal-header">
-          <h2 id="shop-title" class="modal-title">🛍️ Obchod</h2>
-          <button class="btn-icon" data-modal-close="shop" type="button" aria-label="Zavřít">✖️</button>
+          <h2 class="modal-title">🛍️ Obchod s nábytkem</h2>
+          <button class="btn-icon" data-modal-close="shop" type="button">✖️</button>
         </header>
-
         <div class="modal-body">
-          <div class="shop-target" id="shop-target-room" data-shop-target-room data-room-id="">
-            Vybraný pokoj: <span data-shop-target-name>Pokoj 1</span>
+          <div class="shop-target" id="shop-target-room">
+            Vybraný byt: <span data-shop-target-name>1. patro vlevo</span>
           </div>
-
           <div class="shop-grid" id="shop-grid">
-
-            <article class="shop-item" data-furniture-type="bed" data-price="40" data-owned="false">
-              <span class="shop-item-icon emoji" aria-hidden="true">🛏️</span>
-              <span class="shop-item-name">Pelíšek</span>
-              <span class="shop-item-price"><span class="emoji" aria-hidden="true">🪙</span> <span data-price-value>40</span></span>
-              <button class="btn btn-primary btn-buy" data-furniture-type="bed" type="button">Koupit</button>
-            </article>
-
-            <article class="shop-item" data-furniture-type="bowl" data-price="20" data-owned="false">
-              <span class="shop-item-icon emoji" aria-hidden="true">🥣</span>
-              <span class="shop-item-name">Miska na jídlo</span>
-              <span class="shop-item-price"><span class="emoji" aria-hidden="true">🪙</span> <span data-price-value>20</span></span>
-              <button class="btn btn-primary btn-buy" data-furniture-type="bowl" type="button">Koupit</button>
-            </article>
-
-            <article class="shop-item" data-furniture-type="toy" data-price="30" data-owned="false">
-              <span class="shop-item-icon emoji" aria-hidden="true">🧸</span>
-              <span class="shop-item-name">Hračka</span>
-              <span class="shop-item-price"><span class="emoji" aria-hidden="true">🪙</span> <span data-price-value>30</span></span>
-              <button class="btn btn-primary btn-buy" data-furniture-type="toy" type="button">Koupit</button>
-            </article>
-
-            <article class="shop-item" data-furniture-type="rug" data-price="60" data-owned="false">
-              <span class="shop-item-icon emoji" aria-hidden="true">🎨</span>
-              <span class="shop-item-name">Tapeta / koberec</span>
-              <span class="shop-item-price"><span class="emoji" aria-hidden="true">🪙</span> <span data-price-value>60</span></span>
-              <button class="btn btn-primary btn-buy" data-furniture-type="rug" type="button">Koupit</button>
-            </article>
-
-            <article class="shop-item" data-furniture-type="window" data-price="50" data-owned="false">
-              <span class="shop-item-icon emoji" aria-hidden="true">🪟</span>
-              <span class="shop-item-name">Okno</span>
-              <span class="shop-item-price"><span class="emoji" aria-hidden="true">🪙</span> <span data-price-value>50</span></span>
-              <button class="btn btn-primary btn-buy" data-furniture-type="window" type="button">Koupit</button>
-            </article>
-
-            <article class="shop-item" data-furniture-type="lamp" data-price="35" data-owned="false">
-              <span class="shop-item-icon emoji" aria-hidden="true">💡</span>
-              <span class="shop-item-name">Lampička</span>
-              <span class="shop-item-price"><span class="emoji" aria-hidden="true">🪙</span> <span data-price-value>35</span></span>
-              <button class="btn btn-primary btn-buy" data-furniture-type="lamp" type="button">Koupit</button>
-            </article>
-
-            <article class="shop-item" data-furniture-type="decor" data-price="45" data-owned="false">
-              <span class="shop-item-icon emoji" aria-hidden="true">🪴</span>
-              <span class="shop-item-name">Dekorace</span>
-              <span class="shop-item-price"><span class="emoji" aria-hidden="true">🪙</span> <span data-price-value>45</span></span>
-              <button class="btn btn-primary btn-buy" data-furniture-type="decor" type="button">Koupit</button>
-            </article>
-
+            <article class="shop-item" data-furniture-type="bed"><span class="shop-item-icon">🛏️</span><span class="shop-item-name">Pelíšek</span><span class="shop-item-price">🪙 40</span><button class="btn btn-primary btn-buy" data-furniture-type="bed" type="button">Koupit</button></article>
+            <article class="shop-item" data-furniture-type="bowl"><span class="shop-item-icon">🥣</span><span class="shop-item-name">Miska na jídlo</span><span class="shop-item-price">🪙 20</span><button class="btn btn-primary btn-buy" data-furniture-type="bowl" type="button">Koupit</button></article>
+            <article class="shop-item" data-furniture-type="toy"><span class="shop-item-icon">🧸</span><span class="shop-item-name">Hračka</span><span class="shop-item-price">🪙 30</span><button class="btn btn-primary btn-buy" data-furniture-type="toy" type="button">Koupit</button></article>
+            <article class="shop-item" data-furniture-type="rug"><span class="shop-item-icon">🎨</span><span class="shop-item-name">Tapeta / koberec</span><span class="shop-item-price">🪙 60</span><button class="btn btn-primary btn-buy" data-furniture-type="rug" type="button">Koupit</button></article>
+            <article class="shop-item" data-furniture-type="window"><span class="shop-item-icon">🪟</span><span class="shop-item-name">Okno</span><span class="shop-item-price">🪙 50</span><button class="btn btn-primary btn-buy" data-furniture-type="window" type="button">Koupit</button></article>
+            <article class="shop-item" data-furniture-type="lamp"><span class="shop-item-icon">💡</span><span class="shop-item-name">Lampička</span><span class="shop-item-price">🪙 35</span><button class="btn btn-primary btn-buy" data-furniture-type="lamp" type="button">Koupit</button></article>
+            <article class="shop-item" data-furniture-type="decor"><span class="shop-item-icon">🪴</span><span class="shop-item-name">Dekorace</span><span class="shop-item-price">🪙 45</span><button class="btn btn-primary btn-buy" data-furniture-type="decor" type="button">Koupit</button></article>
           </div>
         </div>
       </div>
     </div>
 
-  </div><!-- /#app -->
+  </div>
 
-
-  <!-- ========================================================
-       SEKCE: JAVASCRIPT MODULY (připojíme později)
-       ======================================================== -->
-
-  <!-- Úložiště (ukládání a načítání slotů) -->
-<script src="storage.js"></script>
-
-  <!-- Mazlíčci (potřeby, chování, data) -->
-<script src="pets.js"></script>
-
-  <!-- Pokoje a nábytek (zařizování, odemykání) -->
-<script src="rooms.js"></script>
-
-  <!-- Úkoly (postup, odměny) -->
-<script src="quests.js"></script>
-
-  <!-- Hlavní řízení hry (přepínání obrazovek, init) -->
-<script src="main.js"></script>
-
+  <!-- JavaScript soubory ve stejné složce jako index.html -->
+  <script src="storage.js"></script>
+  <script src="pets.js"></script>
+  <script src="rooms.js"></script>
+  <script src="quests.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
