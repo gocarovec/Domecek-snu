@@ -1,21 +1,19 @@
 /**
  * storage.js
- * Správa ukládání, načítání a mazání 3 slotů (7patrový dům = 14 bytů).
+ * Správa ukládání, načítání a mazání 3 slotů (7patrový dům = 14 bytů, barvy stěn a 3 úrovně nábytku).
  */
 
 const GameStorage = {
-  STORAGE_KEY_PREFIX: 'lps_7floor_slot_',
+  STORAGE_KEY_PREFIX: 'lps_7floor_v2_slot_',
   currentSlotId: null,
   state: null,
 
   createNewGameData(playerName = 'Kamarádka', houseName = 'Sedmipatrový domeček snů') {
     const rooms = [];
-    // Vytvoříme 14 bytů (7 pater × 2 byty: lichá ID vlevo, sudá ID vpravo)
     for (let floor = 1; floor <= 7; floor++) {
       const leftId = (floor - 1) * 2 + 1;
       const rightId = (floor - 1) * 2 + 2;
 
-      // 1. a 2. patro má odemčené první byty do začátku, vyšší patra se odemykají za mince
       const leftLocked = floor > 2;
       const rightLocked = floor > 1;
 
@@ -26,6 +24,7 @@ const GameStorage = {
         label: `${floor}. patro vlevo`,
         locked: leftLocked,
         unlockCost: leftLocked ? floor * 120 : 0,
+        wallColor: 'pink',
         pet: leftId === 1 ? {
           id: 'lps_dog',
           name: 'Štěňátko Bella',
@@ -34,7 +33,15 @@ const GameStorage = {
           fun: 80,
           energy: 90
         } : null,
-        furniture: { bed: false, bowl: false, toy: false, rug: false, window: false, lamp: false, decor: false }
+        furniture: {
+          bed:    { level: 0, color: 'pastel' },
+          bowl:   { level: 0, color: 'pastel' },
+          toy:    { level: 0, color: 'pastel' },
+          rug:    { level: 0, color: 'pastel' },
+          window: { level: 0, color: 'pastel' },
+          lamp:   { level: 0, color: 'pastel' },
+          decor:  { level: 0, color: 'pastel' }
+        }
       });
 
       rooms.push({
@@ -44,8 +51,17 @@ const GameStorage = {
         label: `${floor}. patro vpravo`,
         locked: rightLocked,
         unlockCost: rightLocked ? floor * 150 : 0,
+        wallColor: 'blue',
         pet: null,
-        furniture: { bed: false, bowl: false, toy: false, rug: false, window: false, lamp: false, decor: false }
+        furniture: {
+          bed:    { level: 0, color: 'pastel' },
+          bowl:   { level: 0, color: 'pastel' },
+          toy:    { level: 0, color: 'pastel' },
+          rug:    { level: 0, color: 'pastel' },
+          window: { level: 0, color: 'pastel' },
+          lamp:   { level: 0, color: 'pastel' },
+          decor:  { level: 0, color: 'pastel' }
+        }
       });
     }
 
@@ -54,6 +70,7 @@ const GameStorage = {
       houseName: houseName,
       coins: 150,
       selectedRoomId: 1,
+      discoveredSpecies: ['dog'],
       lastSaved: new Date().toISOString(),
       rooms: rooms,
       quests: {

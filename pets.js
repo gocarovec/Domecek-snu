@@ -1,31 +1,30 @@
 /**
  * pets.js
- * Katalog 20 unikátních postaviček Littlest Pet Shop, vykreslování v SVG a Muzeum se siluetami.
+ * Katalog 20 unikátních postaviček Littlest Pet Shop, Muzeum se siluetami a bonusy za úrovně nábytku.
  */
 
 const GamePets = {
-  // Kompletní kolekce 20 postaviček Littlest Pet Shop do Muzea
   MUSEUM_CATALOG: [
-    { id: 'lps_dog',        name: 'Štěňátko Bella',     species: 'dog',     rare: false },
-    { id: 'lps_cat',        name: 'Kočička Lili',       species: 'cat',     rare: false },
-    { id: 'lps_bunny',      name: 'Králíček Rosie',     species: 'bunny',   rare: false },
-    { id: 'lps_panda',      name: 'Panda Pípa',         species: 'panda',   rare: false },
-    { id: 'lps_parrot',     name: 'Papoušek Kiki',      species: 'parrot',  rare: false },
-    { id: 'lps_deer',       name: 'Srnka Bambi',        species: 'deer',    rare: false },
-    { id: 'lps_hamster',    name: 'Křeček Piškot',      species: 'hamster', rare: false },
-    { id: 'lps_owl',        name: 'Sovička Luna',       species: 'owl',     rare: false },
-    { id: 'lps_koala',      name: 'Koala Míša',         species: 'koala',   rare: false },
-    { id: 'lps_penguin',    name: 'Tučňák Pingu',       species: 'penguin', rare: false },
-    { id: 'lps_squirrel',   name: 'Veverka Zrzečka',    species: 'squirrel',rare: false },
-    { id: 'lps_piglet',     name: 'Prasátko Růženka',   species: 'piglet',  rare: false },
-    { id: 'lps_bear',       name: 'Medvídek Brumla',    species: 'bear',    rare: false },
-    { id: 'lps_mouse',      name: 'Myška Sýrka',        species: 'mouse',   rare: false },
-    { id: 'lps_duckling',   name: 'Kachnička Žlutka',   species: 'duckling',rare: false },
-    { id: 'lps_seal',       name: 'Tuleník Bublinka',   species: 'seal',    rare: false },
-    { id: 'lps_chinchilla', name: 'Činčila Chlupka',    species: 'chinchilla', rare: true },
-    { id: 'lps_fox',        name: 'Lištička Zrzka',     species: 'fox',     rare: true  },
-    { id: 'lps_pegasus',    name: 'Pegas Nebíčko',      species: 'pegasus', rare: true  },
-    { id: 'lps_unicorn',    name: 'Jednorožec Hviezda', species: 'unicorn', rare: true  }
+    { id: 'lps_dog',        name: 'Štěňátko Bella',     species: 'dog',        rare: false },
+    { id: 'lps_cat',        name: 'Kočička Lili',       species: 'cat',        rare: false },
+    { id: 'lps_bunny',      name: 'Králíček Rosie',     species: 'bunny',      rare: false },
+    { id: 'lps_panda',      name: 'Panda Pípa',         species: 'panda',      rare: false },
+    { id: 'lps_parrot',     name: 'Papoušek Kiki',      species: 'parrot',     rare: false },
+    { id: 'lps_deer',       name: 'Srnka Bambi',        species: 'deer',       rare: false },
+    { id: 'lps_hamster',    name: 'Křeček Piškot',      species: 'hamster',    rare: false },
+    { id: 'lps_owl',        name: 'Sovička Luna',       species: 'owl',        rare: false },
+    { id: 'lps_koala',      name: 'Koala Míša',         species: 'koala',      rare: false },
+    { id: 'lps_penguin',    name: 'Tučňák Pingu',       species: 'penguin',    rare: false },
+    { id: 'lps_squirrel',   name: 'Veverka Zrzečka',    species: 'squirrel',   rare: false },
+    { id: 'lps_piglet',     name: 'Prasátko Růženka',   species: 'piglet',     rare: false },
+    { id: 'lps_bear',       name: 'Medvídek Brumla',    species: 'bear',       rare: false },
+    { id: 'lps_mouse',      name: 'Myška Sýrka',        species: 'mouse',      rare: false },
+    { id: 'lps_duckling',   name: 'Kachnička Žlutka',   species: 'duckling',   rare: false },
+    { id: 'lps_seal',       name: 'Tuleník Bublinka',   species: 'seal',       rare: false },
+    { id: 'lps_chinchilla', name: 'Činčila Chlupka',    species: 'chinchilla', rare: true  },
+    { id: 'lps_fox',        name: 'Lištička Zrzka',     species: 'fox',        rare: true  },
+    { id: 'lps_pegasus',    name: 'Pegas Nebíčko',      species: 'pegasus',    rare: true  },
+    { id: 'lps_unicorn',    name: 'Jednorožec Hvězda',  species: 'unicorn',    rare: true  }
   ],
 
   decayTimer: null,
@@ -124,9 +123,6 @@ const GamePets = {
     this.startNeedsDecayLoop();
   },
 
-  /**
-   * Získá seznam všech druhů (species), které hráč už kdy objevil/vlastní
-   */
   getDiscoveredSpecies() {
     const state = GameStorage.state;
     if (!state) return ['dog'];
@@ -141,9 +137,6 @@ const GamePets = {
     return state.discoveredSpecies;
   },
 
-  /**
-   * Vykreslí Muzeum všech 20 postaviček (barevné získané vs. černobílé siluety)
-   */
   renderMuseum() {
     const grid = document.getElementById('museum-grid');
     const summary = document.getElementById('museum-summary');
@@ -176,16 +169,20 @@ const GamePets = {
     const pet = room.pet;
     let didSomething = false;
 
+    const bowlLvl = typeof room.furniture.bowl === 'object' ? (room.furniture.bowl.level || 0) : (room.furniture.bowl ? 1 : 0);
+    const toyLvl  = typeof room.furniture.toy  === 'object' ? (room.furniture.toy.level  || 0) : (room.furniture.toy  ? 1 : 0);
+    const bedLvl  = typeof room.furniture.bed  === 'object' ? (room.furniture.bed.level  || 0) : (room.furniture.bed  ? 1 : 0);
+
     if ((action === 'hunger' || action === 'all') && pet.hunger < 100) {
-      pet.hunger = Math.min(100, pet.hunger + (room.furniture.bowl ? 35 : 20));
+      pet.hunger = Math.min(100, pet.hunger + 20 + bowlLvl * 12);
       didSomething = true;
     }
     if ((action === 'fun' || action === 'all') && pet.fun < 100) {
-      pet.fun = Math.min(100, pet.fun + (room.furniture.toy ? 35 : 20));
+      pet.fun = Math.min(100, pet.fun + 20 + toyLvl * 12);
       didSomething = true;
     }
     if ((action === 'energy' || action === 'all') && pet.energy < 100) {
-      pet.energy = Math.min(100, pet.energy + (room.furniture.bed ? 35 : 20));
+      pet.energy = Math.min(100, pet.energy + 20 + bedLvl * 12);
       didSomething = true;
     }
 
