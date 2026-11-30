@@ -5,6 +5,9 @@
 
 const GameApp = {
   tutorialStep: 0,
+  dailyTimer: null,
+  DAILY_COOLDOWN_MS: 24 * 60 * 60 * 1000, // 24 hodin v milisekundách
+  DAILY_REWARD_AMOUNT: 500,
   TUTORIAL_STEPS: [
     {
       emoji: '🏠',
@@ -49,6 +52,7 @@ const GameApp = {
     if (window.GamePets) GamePets.init();
     if (window.GameQuests) GameQuests.init();
 
+    this.startDailyRewardTimer();
     this.showScreen('main-menu');
   },
 
@@ -180,6 +184,10 @@ const GameApp = {
   },
 
   bindGameHudEvents() {
+    document.getElementById('btn-daily-reward')?.addEventListener('click', () => {
+      this.claimDailyReward();
+    });
+
     document.getElementById('btn-open-care')?.addEventListener('click', () => {
       if (window.GamePets) GamePets.renderCareShop();
       this.toggleModal('care', true);
@@ -210,6 +218,53 @@ const GameApp = {
     });
   },
 
+  claimDailyReward() {
+    const state = GameStorage.state;
+    if (!state) return;
+
+    const now = Date.now();
+    const lastClaim = state.lastDailyRewardAt || 0;
+    const elapsed = now - lastClaim;
+
+    if (elapsed < this.DAILY_COOLDOWN_MS) return;
+
+    state.coins += this.DAILY_REWARD_AMOUNT;
+    state.lastDailyRewardAt = now;
+    GameStorage.saveCurrentGame();
+    this.refreshAllUI();
+  },
+
+  updateDailyRewardButton() {
+    const btn = document.getElementById('btn-daily-reward');
+    const state = GameStorage.state;
+    if (!btn || !state) return;
+
+    const now = Date.now();
+    const lastClaim = state.lastDailyRewardAt || 0;
+    const remaining = this.DAILY_COOLDOWN_MS - (now - lastClaim);
+
+    if (remaining <= 0) {
+      btn.disabled = false;
+      btn.classList.add('is-ready');
+      btn.textContent = `🎁 Denní odměna (${this.DAILY_REWARD_AMOUNT} 🪙)`;
+    } else {
+      btn.disabled = true;
+      btn.classList.remove('is-ready');
+      const hrs = Math.floor(remaining / (1000 * 60 * 60));
+      const mins = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((remaining % (1000 * 60)) / 1000);
+      const pad = (n) => String(n).padStart(2, '0');
+      btn.textContent = `⏳ Další odměna za ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+  },
+
+  startDailyRewardTimer() {
+    if (this.dailyTimer) clearInterval(this.dailyTimer);
+    this.dailyTimer = setInterval(() => {
+      this.updateDailyRewardButton();
+    }, 1000);
+  },
+
   enterGame() {
     this.showScreen('game');
     this.refreshAllUI();
@@ -229,6 +284,8 @@ const GameApp = {
 
     const hudTitle = document.querySelector('.hud-title');
     if (hudTitle) hudTitle.textContent = `🏠 ${state.houseName}`;
+
+    this.updateDailyRewardButton();
 
     if (window.GameRooms) GameRooms.renderRooms();
     if (window.GamePets) {

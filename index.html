@@ -73,6 +73,8 @@
     .btn-secondary { background: linear-gradient(135deg, var(--c-sky-strong), var(--c-mint-strong)); color: #fff; }
     .btn-care { background: linear-gradient(135deg, #ff9f6b, #ff7eb9); color: #fff; }
     .btn-museum { background: linear-gradient(135deg, #f6ad55, #ed64a6); color: #fff; }
+    .btn-daily { background: linear-gradient(135deg, #ffd64d, #ff9f1c); color: #4a3f5c; font-weight: 700; }
+    .btn-daily.is-ready { animation: pulseDaily 1.8s infinite; }
     .btn-ghost { background: var(--c-card); color: var(--c-text); }
     .btn-danger { background: var(--c-danger); color: #fff; }
     .btn-icon { width: 42px; height: 42px; border-radius: 50%; font-size: 1.15rem; background: var(--c-card); display: inline-flex; align-items: center; justify-content: center; }
@@ -463,6 +465,10 @@
       from { transform: scale(0.92); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
+    @keyframes pulseDaily {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 190, 40, 0.6); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(255, 190, 40, 0); }
+    }
 
     @media (max-width: 1260px) { .scale-tree { display: none; } }
     @media (max-width: 860px) {
@@ -591,6 +597,7 @@
         </div>
 
         <div class="hud-right">
+          <button id="btn-daily-reward" class="btn btn-daily is-ready" type="button">🎁 Denní odměna (500 🪙)</button>
           <button id="btn-open-care" class="btn btn-care" type="button">🍎 Péče & Dobroty</button>
           <button id="btn-open-quests" class="btn btn-secondary" type="button">🎮 Úkoly & Minihry</button>
           <button id="btn-open-shop" class="btn btn-primary" type="button">🛍️ Nábytek</button>

@@ -71,6 +71,7 @@ const GameStorage = {
       coins: 180,
       selectedRoomId: 1,
       tutorialSeen: false,
+      lastDailyRewardAt: 0,
       discoveredSpecies: ['dog'],
       // Startovní zásoby v batůžku, aby si hráč hned mohl zkusit nakrmit / pohrát / odpočinout
       careInventory: {
