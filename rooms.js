@@ -154,15 +154,15 @@ const GameRooms = {
         </header>
         <div class="room-stage">
           <div class="furniture-slots">${slots}</div>
-          <div class="pet-slot" data-pet-slot data-room-id="${roomId}">
+          <div class="pet-slot" data-pet-slot data-room-id="${roomId}" title="Klikni pro péči, krmení nebo hraní">
             <div class="pet-avatar" data-pet-avatar></div>
             <span class="pet-name" data-pet-name>Volný pokoj</span>
           </div>
         </div>
         <div class="needs">
-          <div class="need" data-need="hunger"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-          <div class="need" data-need="fun"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
-          <div class="need" data-need="energy"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+          <div class="need" data-need="hunger" title="Klikni pro nákup a podání jídla"><span>🍖</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+          <div class="need" data-need="fun" title="Klikni pro nákup a použití hračky"><span>🎈</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
+          <div class="need" data-need="energy" title="Klikni pro doplnění energie"><span>✨</span><div class="progress"><div class="progress-fill" data-need-bar></div></div><span class="need-value" data-need-value>0</span></div>
         </div>
         <div class="lock-overlay">
           <span style="font-size:2.1rem">🔒</span>
@@ -220,18 +220,21 @@ const GameRooms = {
       });
     });
 
+    // Kliknutí na postavičku otevře obchod s jídlem, hračkami a energií pro tento byt
     document.querySelectorAll('.pet-slot').forEach(petSlot => {
       petSlot.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (window.GamePets) GamePets.careForPet(Number(petSlot.dataset.roomId), 'all');
+        const roomId = Number(petSlot.dataset.roomId);
+        if (window.GamePets) GamePets.openCareForRoom(roomId);
       });
     });
 
+    // Kliknutí na konkrétní ukazatel potřeby otevře příslušnou záložku (jídlo / hračky / energie)
     document.querySelectorAll('.room .need').forEach(needEl => {
       needEl.addEventListener('click', (e) => {
         e.stopPropagation();
         const roomId = Number(needEl.closest('.room')?.dataset.roomId);
-        if (window.GamePets) GamePets.careForPet(roomId, needEl.dataset.need);
+        if (window.GamePets) GamePets.openCareForRoom(roomId, needEl.dataset.need);
       });
     });
   },

@@ -1,6 +1,7 @@
 /**
  * pets.js
- * Katalog 20 unikátních postaviček Littlest Pet Shop, Muzeum se siluetami a bonusy za úrovně nábytku.
+ * Katalog 20 LPS postaviček, Muzeum se siluetami a systém nakupování a používání
+ * 5 druhů jídla, 5 druhů hraček a 5 druhů energie/odpočinku.
  */
 
 const GamePets = {
@@ -27,6 +28,31 @@ const GamePets = {
     { id: 'lps_unicorn',    name: 'Jednorožec Hvězda',  species: 'unicorn',    rare: true  }
   ],
 
+  // 5 druhů pro každou ze 3 potřeb (hunger, fun, energy)
+  CARE_ITEMS: [
+    // Jídlo (5 položek)
+    { id: 'food_kibble',  category: 'hunger', name: 'Křupavé granulky',  icon: '🦴', price: 10, boost: 20 },
+    { id: 'food_carrot',  category: 'hunger', name: 'Čerstvá mrkvička',  icon: '🥕', price: 18, boost: 32 },
+    { id: 'food_cupcake', category: 'hunger', name: 'Jahodový dortík',   icon: '🧁', price: 28, boost: 48 },
+    { id: 'food_salmon',  category: 'hunger', name: 'Lososový pamlsek',  icon: '🍣', price: 40, boost: 70 },
+    { id: 'food_feast',   category: 'hunger', name: 'Královská hostina', icon: '👑', price: 55, boost: 100 },
+
+    // Zábava / hračky (5 položek)
+    { id: 'toy_ball',     category: 'fun',    name: 'Gumový míček',      icon: '⚽', price: 10, boost: 20 },
+    { id: 'toy_mouse',    category: 'fun',    name: 'Pískací myška',     icon: '🐭', price: 18, boost: 32 },
+    { id: 'toy_yarn',     category: 'fun',    name: 'Barevné klubíčko',  icon: '🧶', price: 28, boost: 48 },
+    { id: 'toy_frisbee',  category: 'fun',    name: 'Létající talíř',    icon: '🥏', price: 40, boost: 70 },
+    { id: 'toy_wand',     category: 'fun',    name: 'Kouzelná hůlka',    icon: '🪄', price: 55, boost: 100 },
+
+    // Energie / hvězdičky (5 položek)
+    { id: 'energy_tea',   category: 'energy', name: 'Bylinkový čaj',     icon: '🍵', price: 10, boost: 20 },
+    { id: 'energy_blanket',category:'energy', name: 'Hřejivá dečka',     icon: '🧣', price: 18, boost: 32 },
+    { id: 'energy_bath',  category: 'energy', name: 'Bublinkový šampon', icon: '🧴', price: 28, boost: 48 },
+    { id: 'energy_pillow',category: 'energy', name: 'Hvězdičkový polštář',icon:'⭐', price: 40, boost: 70 },
+    { id: 'energy_elixir',category: 'energy', name: 'Elixír sladkých snů',icon:'✨', price: 55, boost: 100 }
+  ],
+
+  activeCareCategory: 'hunger',
   decayTimer: null,
 
   getPetSVG(species = 'dog') {
@@ -120,7 +146,136 @@ const GamePets = {
   },
 
   init() {
+    this.bindCareTabs();
     this.startNeedsDecayLoop();
+  },
+
+  bindCareTabs() {
+    document.querySelectorAll('#care-tabs .care-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        this.activeCareCategory = tab.dataset.careCat;
+        document.querySelectorAll('#care-tabs .care-tab').forEach(t => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        this.renderCareShop();
+      });
+    });
+  },
+
+  openCareForRoom(roomId, preferredCategory = null) {
+    const state = GameStorage.state;
+    const room = state?.rooms.find(r => r.id === roomId);
+    if (!room || room.locked) return;
+
+    state.selectedRoomId = roomId;
+    if (preferredCategory) {
+      this.activeCareCategory = preferredCategory;
+      document.querySelectorAll('#care-tabs .care-tab').forEach(t => {
+        t.classList.toggle('is-active', t.dataset.careCat === preferredCategory);
+      });
+    }
+    if (window.GameRooms) GameRooms.highlightSelectedRoom();
+    this.renderCareShop();
+    GameApp.toggleModal('care', true);
+  },
+
+  buyCareItem(itemId) {
+    const state = GameStorage.state;
+    const item = this.CARE_ITEMS.find(i => i.id === itemId);
+    if (!state || !item || state.coins < item.price) return;
+
+    if (!state.careInventory) state.careInventory = {};
+    state.coins -= item.price;
+    state.careInventory[itemId] = (state.careInventory[itemId] || 0) + 1;
+
+    GameStorage.saveCurrentGame();
+    GameApp.refreshAllUI();
+    this.renderCareShop();
+  },
+
+  useCareItem(itemId) {
+    const state = GameStorage.state;
+    const item = this.CARE_ITEMS.find(i => i.id === itemId);
+    const room = state?.rooms.find(r => r.id === state.selectedRoomId);
+    if (!state || !item || !room || !room.pet) return;
+
+    if (!state.careInventory || (state.careInventory[itemId] || 0) <= 0) return;
+
+    const pet = room.pet;
+    if (pet[item.category] >= 100) {
+      alert(`${pet.name} už má tuto potřebu úplně na 100 %!`);
+      return;
+    }
+
+    // Bonus za vylepšený nábytek v pokoji (miska, hračka, pelíšek)
+    const furnitureMap = { hunger: 'bowl', fun: 'toy', energy: 'bed' };
+    const fObj = room.furniture[furnitureMap[item.category]];
+    const fLvl = typeof fObj === 'object' ? (fObj.level || 0) : (fObj ? 1 : 0);
+
+    state.careInventory[itemId] -= 1;
+    pet[item.category] = Math.min(100, pet[item.category] + item.boost + fLvl * 8);
+
+    // Animace radosti postavičky v bytě
+    const avatarEl = document.querySelector(`.room[data-room-id="${room.id}"] [data-pet-avatar]`);
+    if (avatarEl) {
+      avatarEl.style.transform = 'scale(1.25)';
+      setTimeout(() => { avatarEl.style.transform = ''; }, 240);
+    }
+
+    GameStorage.saveCurrentGame();
+    GameApp.refreshAllUI();
+    this.renderCareShop();
+  },
+
+  renderCareShop() {
+    const state = GameStorage.state;
+    if (!state) return;
+
+    const room = state.rooms.find(r => r.id === state.selectedRoomId && !r.locked)
+      || state.rooms.find(r => r.pet !== null);
+    if (room) state.selectedRoomId = room.id;
+
+    const targetEl = document.querySelector('#care-target-room [data-care-target-name]');
+    if (targetEl && room) {
+      targetEl.textContent = room.pet
+        ? `${room.label} – ${room.pet.name} (🍖 ${room.pet.hunger} | 🎈 ${room.pet.fun} | ✨ ${room.pet.energy})`
+        : `${room.label} (Volný byt – bez postavičky)`;
+    }
+
+    const grid = document.getElementById('care-grid');
+    if (!grid) return;
+
+    const inv = state.careInventory || {};
+    const filtered = this.CARE_ITEMS.filter(i => i.category === this.activeCareCategory);
+
+    grid.innerHTML = filtered.map(item => {
+      const count = inv[item.id] || 0;
+      const canUse = count > 0 && room && room.pet !== null;
+
+      return `
+        <article class="care-card">
+          <div class="care-icon">${item.icon}</div>
+          <div class="care-name">${item.name}</div>
+          <div class="care-effect">+${item.boost} %</div>
+          <div class="care-stock">V batůžku: ${count} ks</div>
+          <div class="care-card-btns">
+            <button class="btn btn-primary btn-buy-care" data-item-id="${item.id}" type="button" ${state.coins < item.price ? 'disabled' : ''}>
+              Koupit (🪙${item.price})
+            </button>
+            <button class="btn btn-secondary btn-use-care" data-item-id="${item.id}" type="button" ${!canUse ? 'disabled' : ''}>
+              Použít
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.btn-buy-care').forEach(btn => {
+      btn.addEventListener('click', () => this.buyCareItem(btn.dataset.itemId));
+    });
+
+    grid.querySelectorAll('.btn-use-care').forEach(btn => {
+      btn.addEventListener('click', () => this.useCareItem(btn.dataset.itemId));
+    });
   },
 
   getDiscoveredSpecies() {
@@ -161,43 +316,6 @@ const GamePets = {
     }).join('');
   },
 
-  careForPet(roomId, action = 'all') {
-    const state = GameStorage.state;
-    const room = state?.rooms.find(r => r.id === roomId);
-    if (!room || room.locked || !room.pet) return;
-
-    const pet = room.pet;
-    let didSomething = false;
-
-    const bowlLvl = typeof room.furniture.bowl === 'object' ? (room.furniture.bowl.level || 0) : (room.furniture.bowl ? 1 : 0);
-    const toyLvl  = typeof room.furniture.toy  === 'object' ? (room.furniture.toy.level  || 0) : (room.furniture.toy  ? 1 : 0);
-    const bedLvl  = typeof room.furniture.bed  === 'object' ? (room.furniture.bed.level  || 0) : (room.furniture.bed  ? 1 : 0);
-
-    if ((action === 'hunger' || action === 'all') && pet.hunger < 100) {
-      pet.hunger = Math.min(100, pet.hunger + 20 + bowlLvl * 12);
-      didSomething = true;
-    }
-    if ((action === 'fun' || action === 'all') && pet.fun < 100) {
-      pet.fun = Math.min(100, pet.fun + 20 + toyLvl * 12);
-      didSomething = true;
-    }
-    if ((action === 'energy' || action === 'all') && pet.energy < 100) {
-      pet.energy = Math.min(100, pet.energy + 20 + bedLvl * 12);
-      didSomething = true;
-    }
-
-    if (didSomething) {
-      state.coins += 5;
-      const avatarEl = document.querySelector(`.room[data-room-id="${roomId}"] [data-pet-avatar]`);
-      if (avatarEl) {
-        avatarEl.style.transform = 'scale(1.22)';
-        setTimeout(() => { avatarEl.style.transform = ''; }, 220);
-      }
-      GameStorage.saveCurrentGame();
-      GameApp.refreshAllUI();
-    }
-  },
-
   unlockNewPet(preferRare = false) {
     const state = GameStorage.state;
     if (!state) return null;
@@ -230,9 +348,9 @@ const GamePets = {
       id: candidate.id + '_' + Date.now(),
       name: candidate.name,
       species: candidate.species,
-      hunger: 90,
-      fun: 90,
-      energy: 95
+      hunger: 85,
+      fun: 85,
+      energy: 90
     };
     return freeRoom.pet;
   },

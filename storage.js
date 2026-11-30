@@ -1,10 +1,10 @@
 /**
  * storage.js
- * Správa ukládání, načítání a mazání 3 slotů (7patrový dům = 14 bytů, barvy stěn a 3 úrovně nábytku).
+ * Správa ukládání, načítání a mazání 3 slotů + batůžek se zásobami (jídlo, hračky, energie) a tutoriál.
  */
 
 const GameStorage = {
-  STORAGE_KEY_PREFIX: 'lps_7floor_v2_slot_',
+  STORAGE_KEY_PREFIX: 'lps_7floor_v3_slot_',
   currentSlotId: null,
   state: null,
 
@@ -29,9 +29,9 @@ const GameStorage = {
           id: 'lps_dog',
           name: 'Štěňátko Bella',
           species: 'dog',
-          hunger: 85,
-          fun: 80,
-          energy: 90
+          hunger: 75,
+          fun: 70,
+          energy: 80
         } : null,
         furniture: {
           bed:    { level: 0, color: 'pastel' },
@@ -68,9 +68,16 @@ const GameStorage = {
     return {
       playerName: playerName,
       houseName: houseName,
-      coins: 150,
+      coins: 180,
       selectedRoomId: 1,
+      tutorialSeen: false,
       discoveredSpecies: ['dog'],
+      // Startovní zásoby v batůžku, aby si hráč hned mohl zkusit nakrmit / pohrát / odpočinout
+      careInventory: {
+        food_kibble: 2,
+        toy_ball: 2,
+        energy_tea: 2
+      },
       lastSaved: new Date().toISOString(),
       rooms: rooms,
       quests: {

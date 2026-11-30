@@ -62,19 +62,20 @@
     .screen { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1460px; margin: 0 auto; padding: 14px; }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: 999px; font-family: var(--font-head);
-      font-weight: 600; font-size: 0.98rem; box-shadow: var(--shadow-soft);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 999px; font-family: var(--font-head);
+      font-weight: 600; font-size: 0.92rem; box-shadow: var(--shadow-soft);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); box-shadow: var(--shadow-pop); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
     .btn-primary { background: linear-gradient(135deg, var(--c-pink-strong), var(--c-lilac-strong)); color: #fff; }
     .btn-secondary { background: linear-gradient(135deg, var(--c-sky-strong), var(--c-mint-strong)); color: #fff; }
+    .btn-care { background: linear-gradient(135deg, #ff9f6b, #ff7eb9); color: #fff; }
     .btn-museum { background: linear-gradient(135deg, #f6ad55, #ed64a6); color: #fff; }
     .btn-ghost { background: var(--c-card); color: var(--c-text); }
     .btn-danger { background: var(--c-danger); color: #fff; }
-    .btn-icon { width: 44px; height: 44px; border-radius: 50%; font-size: 1.2rem; background: var(--c-card); display: inline-flex; align-items: center; justify-content: center; }
+    .btn-icon { width: 42px; height: 42px; border-radius: 50%; font-size: 1.15rem; background: var(--c-card); display: inline-flex; align-items: center; justify-content: center; }
 
     .card { background: var(--c-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); padding: 16px; }
     .progress { width: 100%; height: 10px; background: #f0eaf8; border-radius: 999px; overflow: hidden; }
@@ -123,20 +124,19 @@
        ========================================================== */
     #screen-game { gap: 14px; }
     .hud {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       background: var(--c-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
-      padding: 10px 16px; position: sticky; top: 8px; z-index: 25;
+      padding: 10px 14px; position: sticky; top: 8px; z-index: 25;
     }
-    .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .hud-title { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; color: var(--c-lilac-strong); }
-    .currency { display: inline-flex; align-items: center; gap: 6px; background: var(--c-lemon); padding: 7px 14px; border-radius: 999px; font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hud-title { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; color: var(--c-lilac-strong); }
+    .currency { display: inline-flex; align-items: center; gap: 6px; background: var(--c-lemon); padding: 6px 13px; border-radius: 999px; font-family: var(--font-head); font-weight: 700; font-size: 1.02rem; }
 
     /* ==========================================================
-       7PATROVÝ ČINŽOVNÍ DŮM + STROMY A KVĚTINY V REÁLNÉM MĚŘÍTKU
-       (1 patro = 2,5 m => cca 320 px výšky; strom 8–10 m => 3–4 patra!)
+       7PATROVÝ ČINŽOVNÍ DŮM + REALISTICKÁ STŘECHA + OKOLÍ V MĚŘÍTKU
        ========================================================== */
     .tenement-scene {
-      display: flex; flex-direction: column; align-items: center; padding: 10px 0 42px; position: relative;
+      display: flex; flex-direction: column; align-items: center; padding: 6px 0 42px; position: relative;
     }
 
     .house-landscape-wrap {
@@ -148,68 +148,38 @@
       align-items: center;
     }
 
-    /* Stromy v reálném měřítku: výška cca 3,5 patra (~920 px = ~8,5 metru oproti 2,5 m na patro) */
+    /* Realistická střecha s taškami, vikýřem a komínem */
+    .realistic-roof-wrap {
+      width: 106%;
+      max-width: 1250px;
+      margin-bottom: -4px;
+      position: relative;
+      z-index: 3;
+      filter: drop-shadow(0 8px 14px rgba(60, 40, 40, 0.22));
+    }
+    .realistic-roof-wrap svg {
+      width: 100%;
+      height: 155px;
+      display: block;
+    }
+
+    /* Stromy v reálném měřítku (1 patro = 2,5 m => stromy sahají do 3. až 4. patra) */
     .scale-tree {
-      position: absolute;
-      bottom: 8px;
-      z-index: 4;
-      pointer-events: none;
+      position: absolute; bottom: 8px; z-index: 4; pointer-events: none;
       filter: drop-shadow(0 8px 14px rgba(45, 75, 40, 0.18));
     }
-    .scale-tree.left-main {
-      left: -175px;
-      width: 240px;
-      height: 940px; /* sahá do ~3,5. patra (cca 8,8 m) */
-    }
-    .scale-tree.left-pine {
-      left: -255px;
-      width: 145px;
-      height: 760px; /* jehličnan cca 7 m (téměř 3 patra) */
-      z-index: 3;
-    }
-    .scale-tree.right-main {
-      right: -180px;
-      width: 250px;
-      height: 1020px; /* vzrostlý strom sahající do 4. patra (cca 9,5 m) */
-    }
-    .scale-tree.right-bush {
-      right: -115px;
-      width: 130px;
-      height: 240px; /* keř cca 2,2 m (téměř 1 patro) */
-      z-index: 5;
-    }
+    .scale-tree.left-main { left: -175px; width: 240px; height: 940px; }
+    .scale-tree.left-pine { left: -255px; width: 145px; height: 760px; z-index: 3; }
+    .scale-tree.right-main { right: -180px; width: 250px; height: 1020px; }
+    .scale-tree.right-bush { right: -115px; width: 130px; height: 240px; z-index: 5; }
 
-    /* Květiny u paty domu v reálném měřítku (cca 0,35 - 0,65 m => 35 - 65 px oproti 2,5 m patru) */
     .ground-flowers-strip {
-      position: absolute;
-      bottom: 14px;
-      left: -60px;
-      right: -60px;
-      height: 68px;
-      z-index: 6;
-      pointer-events: none;
-    }
-
-    .house-roof-wrap {
-      width: 104%; max-width: 1240px; position: relative; display: flex; justify-content: center; margin-bottom: -2px; z-index: 3;
-    }
-    .house-roof {
-      width: 100%; height: 110px;
-      background: linear-gradient(135deg, #d86c5c 0%, #b84b3c 50%, #99392c 100%);
-      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px;
-      color: #fff; font-family: var(--font-head); font-size: 1.1rem; letter-spacing: 1px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-    .house-chimney {
-      position: absolute; top: 12px; right: 24%; width: 44px; height: 64px;
-      background: repeating-linear-gradient(0deg, #b84b3c 0px, #b84b3c 10px, #852e22 10px, #852e22 12px);
-      border: 3px solid #6b2218; border-radius: 4px 4px 0 0; z-index: -1;
+      position: absolute; bottom: 14px; left: -60px; right: -60px; height: 68px; z-index: 6; pointer-events: none;
     }
 
     .tenement-building {
       width: 100%; max-width: 1180px; background: var(--c-brick-dark);
-      border: 8px solid var(--c-brick-dark); border-radius: 4px 4px 12px 12px;
+      border: 8px solid var(--c-brick-dark); border-radius: 0 0 12px 12px;
       box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 0;
       position: relative; z-index: 2;
     }
@@ -266,11 +236,9 @@
     }
 
     /* ==========================================================
-       BYT / POKOJ (5 BAREVNÝCH MOŽNOSTÍ POZADÍ + NÁBYTEK)
+       BYT / POKOJ
        ========================================================== */
-    .room {
-      position: relative; background: var(--c-card); display: flex; flex-direction: column;
-    }
+    .room { position: relative; background: var(--c-card); display: flex; flex-direction: column; }
     .room-header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 7px 14px; background: var(--c-pink);
@@ -284,85 +252,51 @@
       position: relative; height: 225px; overflow: hidden;
       background: linear-gradient(to bottom, #fff7fa 0%, #f9eef5 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%);
     }
-    .room[data-wall-color="pink"] .room-stage {
-      background: linear-gradient(to bottom, #ffe8f3 0%, #ffd6ea 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%);
-    }
-    .room[data-wall-color="blue"] .room-stage {
-      background: linear-gradient(to bottom, #e6f4ff 0%, #cce8ff 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%);
-    }
-    .room[data-wall-color="mint"] .room-stage {
-      background: linear-gradient(to bottom, #e6fff4 0%, #ccf7e5 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%);
-    }
-    .room[data-wall-color="lilac"] .room-stage {
-      background: linear-gradient(to bottom, #f2ebff 0%, #e4d6ff 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%);
-    }
-    .room[data-wall-color="lemon"] .room-stage {
-      background: linear-gradient(to bottom, #fffbe6 0%, #fff3c4 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%);
-    }
+    .room[data-wall-color="pink"] .room-stage { background: linear-gradient(to bottom, #ffe8f3 0%, #ffd6ea 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%); }
+    .room[data-wall-color="blue"] .room-stage { background: linear-gradient(to bottom, #e6f4ff 0%, #cce8ff 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%); }
+    .room[data-wall-color="mint"] .room-stage { background: linear-gradient(to bottom, #e6fff4 0%, #ccf7e5 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%); }
+    .room[data-wall-color="lilac"] .room-stage { background: linear-gradient(to bottom, #f2ebff 0%, #e4d6ff 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%); }
+    .room[data-wall-color="lemon"] .room-stage { background: linear-gradient(to bottom, #fffbe6 0%, #fff3c4 64%, #d6b492 64%, #d6b492 67%, #edd0b0 67%, #dfb991 100%); }
 
     .furniture-slots { position: absolute; inset: 0; z-index: 2; }
-
     .furniture-slot {
-      position: absolute;
-      display: flex; align-items: center; justify-content: center;
+      position: absolute; display: flex; align-items: center; justify-content: center;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
-
     .furniture-slot:not(.is-filled) {
       width: 30px; height: 30px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.72);
-      border: 2px dashed rgba(155, 123, 247, 0.65);
-      opacity: 0.75;
+      background: rgba(255, 255, 255, 0.72); border: 2px dashed rgba(155, 123, 247, 0.65); opacity: 0.75;
     }
-    .furniture-slot:not(.is-filled):hover {
-      opacity: 1; transform: scale(1.15); background: #fff;
-    }
-    .furniture-slot .slot-empty-mark {
-      font-size: 0.95rem; color: var(--c-lilac-strong); font-family: var(--font-head); font-weight: 700;
-    }
+    .furniture-slot:not(.is-filled):hover { opacity: 1; transform: scale(1.15); background: #fff; }
+    .furniture-slot .slot-empty-mark { font-size: 0.95rem; color: var(--c-lilac-strong); font-family: var(--font-head); font-weight: 700; }
     .furniture-slot.is-filled .slot-empty-mark { display: none; }
-
-    .furniture-slot.is-filled {
-      background: transparent;
-      border: none;
-      filter: drop-shadow(0 4px 5px rgba(74, 63, 92, 0.16));
-    }
+    .furniture-slot.is-filled { background: transparent; border: none; filter: drop-shadow(0 4px 5px rgba(74, 63, 92, 0.16)); }
     .furniture-slot.is-filled:hover { transform: scale(1.04); }
     .furniture-slot.is-filled svg { width: 100%; height: 100%; display: block; }
 
     .furniture-slot[data-furniture-slot="rug"] { left: 50%; bottom: 4%; transform: translateX(-50%); z-index: 1; }
     .furniture-slot[data-furniture-slot="rug"].is-filled { width: 185px; height: 42px; }
-
     .furniture-slot[data-furniture-slot="bed"] { left: 3%; bottom: 13%; z-index: 2; }
     .furniture-slot[data-furniture-slot="bed"].is-filled { width: 112px; height: 74px; }
-
     .furniture-slot[data-furniture-slot="bowl"] { left: 29%; bottom: 8%; z-index: 3; }
     .furniture-slot[data-furniture-slot="bowl"].is-filled { width: 46px; height: 34px; }
-
     .furniture-slot[data-furniture-slot="toy"] { right: 12%; bottom: 13%; z-index: 2; }
     .furniture-slot[data-furniture-slot="toy"].is-filled { width: 78px; height: 92px; }
-
     .furniture-slot[data-furniture-slot="lamp"] { right: 2%; bottom: 16%; z-index: 2; }
     .furniture-slot[data-furniture-slot="lamp"].is-filled { width: 48px; height: 118px; }
-
     .furniture-slot[data-furniture-slot="window"] { left: 7%; top: 8%; z-index: 1; }
     .furniture-slot[data-furniture-slot="window"].is-filled { width: 92px; height: 82px; }
-
     .furniture-slot[data-furniture-slot="decor"] { left: 48%; top: 8%; transform: translateX(-50%); z-index: 1; }
     .furniture-slot[data-furniture-slot="decor"].is-filled { width: 96px; height: 64px; }
 
-    /* LPS Postavička v pokoji */
     .pet-slot {
       position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 4;
-      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 4; cursor: pointer;
     }
     .pet-avatar {
-      width: 88px; height: 88px;
-      display: flex; align-items: center; justify-content: center;
+      width: 88px; height: 88px; display: flex; align-items: center; justify-content: center;
       animation: bobbleHead 2.6s ease-in-out infinite;
-      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.18));
-      transition: transform 0.2s ease;
+      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.18)); transition: transform 0.2s ease;
     }
     .pet-avatar svg { width: 100%; height: 100%; }
     .pet-name {
@@ -371,7 +305,6 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.1);
     }
 
-    /* Potřeby */
     .needs { display: flex; flex-direction: column; gap: 5px; padding: 9px 14px 11px; background: #fff; }
     .need { display: grid; grid-template-columns: 22px 1fr 34px; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .need-value { text-align: right; color: var(--c-text-soft); }
@@ -379,7 +312,6 @@
     .need[data-need="fun"] .progress-fill    { background: linear-gradient(90deg, #ffc6e0, #ff8fc1); }
     .need[data-need="energy"] .progress-fill { background: linear-gradient(90deg, #c6e7ff, #74b9ff); }
 
-    /* Zamčený pokoj */
     .room.is-locked .room-stage, .room.is-locked .needs { filter: grayscale(0.85) brightness(0.92); opacity: 0.55; }
     .lock-overlay {
       position: absolute; inset: 0; z-index: 6; display: none;
@@ -389,7 +321,7 @@
     .room.is-locked .lock-overlay { display: flex; }
 
     /* ==========================================================
-       MODÁLNÍ OKNA (O HŘE, ÚKOLY, OBCHOD, MINIHRY, MUZEUM)
+       MODÁLNÍ OKNA
        ========================================================== */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 100; background: rgba(74, 63, 92, 0.55);
@@ -400,12 +332,12 @@
       width: min(580px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
       animation: pop-in 0.22s ease-out;
     }
-    .modal-wide { width: min(860px, 100%); }
+    .modal-wide { width: min(880px, 100%); }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 16px 20px; background: linear-gradient(90deg, var(--c-pink), var(--c-lilac));
+      padding: 15px 20px; background: linear-gradient(90deg, var(--c-pink), var(--c-lilac));
     }
-    .modal-title { font-size: 1.4rem; }
+    .modal-title { font-size: 1.35rem; }
     .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .modal-footer { padding: 12px 20px 18px; display: flex; justify-content: flex-end; gap: 10px; }
 
@@ -414,14 +346,44 @@
     .about-item { background: var(--c-bg); border-radius: var(--radius-md); padding: 14px 10px; text-align: center; font-weight: 700; }
     .about-item .emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
 
+    /* Obchod s pečovacími potřebami (Jídlo, Hračky, Energie) */
+    .care-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .care-tab {
+      padding: 8px 16px; border-radius: 999px; background: var(--c-bg);
+      font-family: var(--font-head); font-weight: 600; font-size: 0.95rem;
+    }
+    .care-tab.is-active { background: var(--c-pink-strong); color: #fff; }
+    .care-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+    .care-card {
+      background: var(--c-bg); border-radius: var(--radius-md); padding: 12px 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+    }
+    .care-icon { font-size: 2.3rem; line-height: 1.1; }
+    .care-name { font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; }
+    .care-effect { font-size: 0.82rem; font-weight: 700; color: var(--c-mint-strong); }
+    .care-stock { font-size: 0.8rem; font-weight: 800; background: #fff; padding: 2px 10px; border-radius: 999px; }
+    .care-card-btns { display: flex; gap: 6px; width: 100%; margin-top: 4px; }
+    .care-card-btns .btn { flex: 1; padding: 7px 6px; font-size: 0.8rem; }
+
+    /* Interaktivní tutoriál */
+    .tutorial-box {
+      background: var(--c-bg); border-radius: var(--radius-md); padding: 20px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .tutorial-step-badge {
+      background: var(--c-lemon); padding: 4px 14px; border-radius: 999px;
+      font-family: var(--font-head); font-weight: 700; font-size: 0.88rem;
+    }
+    .tutorial-emoji { font-size: 3.4rem; }
+    .tutorial-heading { font-size: 1.3rem; color: var(--c-lilac-strong); }
+    .tutorial-desc { font-size: 1rem; line-height: 1.55; max-width: 460px; }
+
     /* Muzeum 20 postaviček */
     .museum-summary {
       background: var(--c-lemon); border-radius: var(--radius-md); padding: 10px 16px;
       font-family: var(--font-head); font-weight: 700; text-align: center; font-size: 1.05rem;
     }
-    .museum-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px;
-    }
+    .museum-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px; }
     .museum-card {
       background: var(--c-bg); border-radius: var(--radius-md); padding: 12px 8px;
       display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
@@ -429,19 +391,13 @@
     }
     .museum-card.is-unlocked {
       background: linear-gradient(180deg, #fff 0%, #fff4fa 100%);
-      border-color: var(--c-pink-strong);
-      box-shadow: var(--shadow-soft);
+      border-color: var(--c-pink-strong); box-shadow: var(--shadow-soft);
     }
-    .museum-card.is-unlocked:hover { transform: translateY(-3px); }
     .museum-pet-art { width: 82px; height: 82px; display: flex; align-items: center; justify-content: center; }
     .museum-pet-art svg { width: 100%; height: 100%; }
     .museum-card.is-locked .museum-pet-art svg { filter: brightness(0) opacity(0.28); }
-    .museum-pet-num {
-      font-size: 0.75rem; font-weight: 800; color: var(--c-text-soft);
-      background: rgba(255,255,255,0.8); padding: 1px 8px; border-radius: 999px;
-    }
+    .museum-pet-num { font-size: 0.75rem; font-weight: 800; color: var(--c-text-soft); background: rgba(255,255,255,0.8); padding: 1px 8px; border-radius: 999px; }
     .museum-pet-name { font-family: var(--font-head); font-weight: 600; font-size: 0.92rem; }
-    .museum-card.is-locked .museum-pet-name { color: var(--c-text-soft); }
 
     /* Úkoly */
     .quests-list { display: flex; flex-direction: column; gap: 12px; }
@@ -460,7 +416,7 @@
     .quest-actions { display: flex; flex-direction: column; gap: 6px; }
     .quest-actions .btn { padding: 8px 14px; font-size: 0.88rem; white-space: nowrap; }
 
-    /* Minihry POU */
+    /* Minihry */
     .minigame-hud {
       display: flex; justify-content: space-between; align-items: center;
       background: var(--c-lemon); padding: 10px 16px; border-radius: var(--radius-md);
@@ -473,7 +429,7 @@
     #minigame-canvas { display: block; width: 100%; height: 340px; touch-action: none; cursor: pointer; }
     .minigame-hint { text-align: center; font-size: 0.92rem; color: var(--c-text-soft); font-weight: 600; }
 
-    /* Obchod s výběrem 5 barev stěn, 5 barev nábytku a 3 úrovněmi */
+    /* Obchod s nábytkem */
     .shop-target { background: var(--c-lemon); border-radius: var(--radius-md); padding: 10px 14px; font-weight: 700; text-align: center; }
     .shop-wall-picker {
       display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
@@ -486,16 +442,9 @@
     }
     .color-dot:hover { transform: scale(1.18); }
     .color-dot.is-active { box-shadow: 0 0 0 3px var(--c-text); transform: scale(1.15); }
-    .shop-level-badge {
-      font-size: 0.78rem; font-weight: 800; background: var(--c-lemon);
-      padding: 2px 10px; border-radius: 999px; color: var(--c-text);
-    }
-
+    .shop-level-badge { font-size: 0.78rem; font-weight: 800; background: var(--c-lemon); padding: 2px 10px; border-radius: 999px; color: var(--c-text); }
     .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
-    .shop-item {
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      background: var(--c-bg); border-radius: var(--radius-md); padding: 12px 10px; text-align: center;
-    }
+    .shop-item { display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--c-bg); border-radius: var(--radius-md); padding: 12px 10px; text-align: center; }
     .shop-item-preview { width: 88px; height: 66px; display: flex; align-items: center; justify-content: center; }
     .shop-item-preview svg { width: 100%; height: 100%; }
     .shop-item-name { font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; }
@@ -515,9 +464,7 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    @media (max-width: 1260px) {
-      .scale-tree { display: none; }
-    }
+    @media (max-width: 1260px) { .scale-tree { display: none; } }
     @media (max-width: 860px) {
       .tenement-story { grid-template-columns: 1fr 125px 1fr; }
       .staircase-interior { grid-template-columns: 20px 1fr 20px; }
@@ -526,7 +473,7 @@
       .pet-avatar { width: 72px; height: 72px; }
     }
     @media (max-width: 620px) {
-      .house-roof-wrap, .house-ground, .ground-flowers-strip { display: none; }
+      .realistic-roof-wrap, .house-ground, .ground-flowers-strip { display: none; }
       .tenement-story { grid-template-columns: 1fr; gap: 6px; }
       .stairwell-cell { display: none; }
       .quest-card { grid-template-columns: 44px 1fr; }
@@ -552,7 +499,7 @@
       </div>
     </section>
 
-    <!-- VÝBĚR ULOŽENÉ POZICE (3 SLOTY) -->
+    <!-- VÝBĚR ULOŽENÉ POZICE -->
     <section id="screen-save-slots" class="screen hidden" data-screen="save-slots">
       <header class="screen-header">
         <button id="btn-back-menu-from-slots" class="btn btn-ghost" type="button">⬅️ Zpět do menu</button>
@@ -644,18 +591,66 @@
         </div>
 
         <div class="hud-right">
+          <button id="btn-open-care" class="btn btn-care" type="button">🍎 Péče & Dobroty</button>
           <button id="btn-open-quests" class="btn btn-secondary" type="button">🎮 Úkoly & Minihry</button>
-          <button id="btn-open-shop" class="btn btn-primary" type="button">🛍️ Obchod</button>
+          <button id="btn-open-shop" class="btn btn-primary" type="button">🛍️ Nábytek</button>
           <button id="btn-open-museum" class="btn btn-museum" type="button">🏛️ Muzeum (20)</button>
+          <button id="btn-open-tutorial" class="btn btn-ghost" type="button">❓ Návod</button>
           <button id="btn-save-exit" class="btn btn-ghost" type="button">💾 Uložit a odejít</button>
         </div>
       </header>
 
       <main class="tenement-scene">
         <div class="house-landscape-wrap">
-          <div class="house-roof-wrap" aria-hidden="true">
-            <div class="house-chimney"></div>
-            <div class="house-roof">🐾 LITTLEST PET SHOP REZIDENCE 🐾</div>
+
+          <!-- REALISTICKÁ SEDLOVÁ STŘECHA S TAŠKAMI, VIKÝŘEM, OKAPEM A KOMÍNEM -->
+          <div class="realistic-roof-wrap" aria-hidden="true">
+            <svg viewBox="0 0 1200 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Vzor pálených střešních tašek (bobrovek) -->
+                <pattern id="roofTiles" width="28" height="22" patternUnits="userSpaceOnUse">
+                  <rect width="28" height="22" fill="#b84a39"/>
+                  <path d="M 0 11 Q 7 20 14 11 Q 21 20 28 11" fill="none" stroke="#852d20" stroke-width="2.2"/>
+                  <path d="M -14 22 Q -7 31 0 22 Q 7 31 14 22 Q 21 31 28 22" fill="none" stroke="#852d20" stroke-width="2.2"/>
+                  <path d="M 0 9 Q 7 17 14 9 Q 21 17 28 9" fill="none" stroke="#d96b59" stroke-width="1.2" opacity="0.6"/>
+                </pattern>
+                <linearGradient id="roofShade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#2b120e" stop-opacity="0.28"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Jemný kouř z komína -->
+              <circle cx="888" cy="14" r="6" fill="#ffffff" opacity="0.55"/>
+              <circle cx="898" cy="7" r="8" fill="#ffffff" opacity="0.4"/>
+
+              <!-- Cihlový komín s římsou a oplechováním -->
+              <rect x="866" y="22" width="44" height="72" fill="#9c3b2b" stroke="#5e1f15" stroke-width="3"/>
+              <line x1="866" y1="38" x2="910" y2="38" stroke="#6b2419" stroke-width="2"/>
+              <line x1="866" y1="54" x2="910" y2="54" stroke="#6b2419" stroke-width="2"/>
+              <line x1="866" y1="70" x2="910" y2="70" stroke="#6b2419" stroke-width="2"/>
+              <rect x="860" y="16" width="56" height="8" rx="2" fill="#6b7280" stroke="#374151" stroke-width="2"/>
+
+              <!-- Hlavní tělo střechy pokryté taškami -->
+              <polygon points="150,24 1050,24 1185,146 15,146" fill="url(#roofTiles)" stroke="#5e1f15" stroke-width="4"/>
+              <polygon points="150,24 1050,24 1185,146 15,146" fill="url(#roofShade)"/>
+
+              <!-- Boční štítové lemování a hřebenáče -->
+              <rect x="144" y="18" width="912" height="11" rx="5" fill="#d96b59" stroke="#5e1f15" stroke-width="2.5"/>
+              <line x1="150" y1="24" x2="15" y2="146" stroke="#7a281c" stroke-width="7"/>
+              <line x1="1050" y1="24" x2="1185" y2="146" stroke="#7a281c" stroke-width="7"/>
+
+              <!-- Středový vikýř s půdním okénkem -->
+              <polygon points="525,84 600,40 675,84" fill="#9c3b2b" stroke="#5e1f15" stroke-width="3"/>
+              <rect x="536" y="84" width="128" height="60" fill="#f7ede2" stroke="#5e1f15" stroke-width="3"/>
+              <circle cx="600" cy="112" r="21" fill="#bde0fe" stroke="#8c5e32" stroke-width="4"/>
+              <line x1="600" y1="91" x2="600" y2="133" stroke="#8c5e32" stroke-width="3"/>
+              <line x1="579" y1="112" x2="621" y2="112" stroke="#8c5e32" stroke-width="3"/>
+
+              <!-- Podstřešní římsa a kovový okap se svody -->
+              <rect x="8" y="145" width="1184" height="10" rx="3" fill="#e5e7eb" stroke="#4b5563" stroke-width="2.5"/>
+              <rect x="6" y="153" width="1188" height="8" rx="4" fill="#9ca3af" stroke="#374151" stroke-width="2"/>
+            </svg>
           </div>
 
           <!-- Stromy v reálném měřítku (1 patro = 2,5 m => stromy sahají do 3. až 4. patra) -->
@@ -694,9 +689,8 @@
 
           <div id="tenement-building" class="tenement-building"></div>
 
-          <!-- Luční květiny u země v reálném měřítku (cca 0,35 - 0,6 m vůči 2,5 m patru) -->
+          <!-- Luční květiny u země v reálném měřítku -->
           <svg class="ground-flowers-strip" viewBox="0 0 1300 68" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Levý záhon (cca 45 px vysoké květiny = ~0,5 m) -->
             <g transform="translate(30, 18)">
               <line x1="12" y1="50" x2="12" y2="16" stroke="#3b7a42" stroke-width="3"/>
               <circle cx="12" cy="14" r="7" fill="#ff7eb9"/><circle cx="12" cy="14" r="3" fill="#ffd64d"/>
@@ -707,7 +701,6 @@
               <line x1="80" y1="50" x2="80" y2="24" stroke="#3b7a42" stroke-width="3"/>
               <circle cx="80" cy="22" r="6" fill="#ff9f6b"/><circle cx="80" cy="22" r="2.5" fill="#fff"/>
             </g>
-            <!-- Pravý záhon -->
             <g transform="translate(1150, 18)">
               <line x1="15" y1="50" x2="15" y2="18" stroke="#3b7a42" stroke-width="3"/>
               <circle cx="15" cy="16" r="7" fill="#62aef7"/><circle cx="15" cy="16" r="3" fill="#ffd64d"/>
@@ -735,22 +728,68 @@
         <div class="modal-body">
           <p class="about-text">
             Vítej v <strong>Littlest Pet Shop: Domeček snů</strong>! Tvým úkolem je starat se o roztomilé
-            postavičky, krmit je, hrát si s nimi a udržovat je šťastné a zdravé.
+            postavičky, nakupovat jim dobroty, hračky a odpočinkové doplňky a udržovat je šťastné.
           </p>
           <p class="about-text">
-            Ve svém velkém sedmipatrovém činžáčku máš 14 bytů rozdělených schodištěm. Každý byt patří jedné
-            postavičce, která potřebuje pozornost. Hraj zábavné minihry, plň úkoly, sbírej všech 20 postaviček
-            do svého Muzea a zařizuj byty barevným nábytkem až na 3. úroveň!
+            Ve svém velkém sedmipatrovém činžáčku máš 14 bytů rozdělených schodištěm. Hraj zábavné minihry,
+            plň úkoly, sbírej všech 20 postaviček do svého Muzea a zařizuj byty barevným nábytkem až na 3. úroveň!
           </p>
           <div class="about-list">
-            <div class="about-item"><span class="emoji">🍖</span>Péče a krmení</div>
-            <div class="about-item"><span class="emoji">🛋️</span>Zařizování bytů</div>
+            <div class="about-item"><span class="emoji">🍎</span>Jídlo, hračky a energie</div>
+            <div class="about-item"><span class="emoji">🛋️</span>Zařizování 14 bytů</div>
             <div class="about-item"><span class="emoji">🏛️</span>Muzeum 20 LPS</div>
           </div>
         </div>
         <footer class="modal-footer">
           <button class="btn btn-primary" data-modal-close="about" type="button">Rozumím!</button>
         </footer>
+      </div>
+    </div>
+
+    <!-- MODÁLNÍ OKNO – INTERAKTIVNÍ TUTORIÁL -->
+    <div id="modal-tutorial" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="tutorial">
+      <div class="modal">
+        <header class="modal-header">
+          <h2 class="modal-title">📖 Průvodce domečkem</h2>
+          <button class="btn-icon" data-modal-close="tutorial" type="button">✖️</button>
+        </header>
+        <div class="modal-body">
+          <div class="tutorial-box">
+            <span id="tutorial-step-badge" class="tutorial-step-badge">Krok 1 / 6</span>
+            <div id="tutorial-emoji" class="tutorial-emoji">🏠</div>
+            <h3 id="tutorial-heading" class="tutorial-heading">Vítej ve svém sedmipatrovém domě!</h3>
+            <p id="tutorial-desc" class="tutorial-desc">
+              Dům má 7 pater a 14 bytů. Kliknutím na libovolný odemčený byt ho vybereš (zvýrazní se růžovým rámečkem).
+            </p>
+          </div>
+        </div>
+        <footer class="modal-footer">
+          <button id="btn-tutorial-prev" class="btn btn-ghost" type="button">⬅️ Předchozí</button>
+          <button id="btn-tutorial-next" class="btn btn-primary" type="button">Další ➡️</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- MODÁLNÍ OKNO – OBCHOD S JÍDLEM, HRAČKAMI A ENERGIÍ (15 POLOŽEK) -->
+    <div id="modal-care" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="care">
+      <div class="modal modal-wide">
+        <header class="modal-header">
+          <h2 class="modal-title">🍎 Péče, dobroty a hračky</h2>
+          <button class="btn-icon" data-modal-close="care" type="button">✖️</button>
+        </header>
+        <div class="modal-body">
+          <div class="shop-target" id="care-target-room">
+            Pečuješ o: <span data-care-target-name>1. patro vlevo</span>
+          </div>
+
+          <div class="care-tabs" id="care-tabs">
+            <button class="care-tab is-active" data-care-cat="hunger" type="button">🍖 Jídlo (5 druhů)</button>
+            <button class="care-tab" data-care-cat="fun" type="button">🎈 Hračky & Zábava (5 druhů)</button>
+            <button class="care-tab" data-care-cat="energy" type="button">✨ Energie & Odpočinek (5 druhů)</button>
+          </div>
+
+          <div class="care-grid" id="care-grid"></div>
+        </div>
       </div>
     </div>
 
@@ -768,7 +807,7 @@
       </div>
     </div>
 
-    <!-- MODÁLNÍ OKNO – ÚKOLY & MINIHERNA -->
+    <!-- MODÁLNÍ OKNO – ÚKOLY & MINIHRY -->
     <div id="modal-quests" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="quests">
       <div class="modal modal-wide">
         <header class="modal-header">
@@ -887,11 +926,11 @@
       </div>
     </div>
 
-    <!-- MODÁLNÍ OKNO – OBCHOD -->
+    <!-- MODÁLNÍ OKNO – OBCHOD S NÁBYTKEM -->
     <div id="modal-shop" class="modal-overlay hidden" role="dialog" aria-modal="true" data-modal="shop">
       <div class="modal modal-wide">
         <header class="modal-header">
-          <h2 class="modal-title">🛍️ Obchod a úprava bytu</h2>
+          <h2 class="modal-title">🛍️ Nábytek a úprava bytu</h2>
           <button class="btn-icon" data-modal-close="shop" type="button">✖️</button>
         </header>
         <div class="modal-body">

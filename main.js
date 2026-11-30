@@ -1,14 +1,49 @@
 /**
  * main.js
- * Hlavní inicializace hry, přepínání obrazovek, modálních oken a Muzea 20 postaviček.
+ * Hlavní inicializace hry, přepínání obrazovek, obchod Péče & Dobroty, Muzeum 20 LPS a Tutoriál.
  */
 
 const GameApp = {
+  tutorialStep: 0,
+  TUTORIAL_STEPS: [
+    {
+      emoji: '🏠',
+      title: 'Vítej ve svém sedmipatrovém činžáčku!',
+      desc: 'Dům má 7 pater a 14 bytů spojených schodištěm. Kliknutím na libovolný odemčený byt ho vybereš jako aktivní (zvýrazní se růžovým rámečkem).'
+    },
+    {
+      emoji: '🍎',
+      title: 'Krmení, hraní a doplňování energie',
+      desc: 'Tvé postavičky mají tři potřeby: Hlad (🍖), Zábavu (🎈) a Energii (✨). Klikni na postavičku, na ukazatel potřeby nebo na tlačítko „Péče & Dobroty“, kup v obchodě jídlo, hračky či čajík a klikni na „Použít“.'
+    },
+    {
+      emoji: '🎮',
+      title: 'Vydělávej peníze v minihrách',
+      desc: 'Potřebuješ víc mincí 🪙 nebo nové postavičky? Otevři „Úkoly & Minihry“, zahraj si Bublinkovou koupel, Padající dobroty, Pinkání s míčkem nebo Skákání do oblak a vyzvedni si odměny!'
+    },
+    {
+      emoji: '🛋️',
+      title: 'Zařizování bytů a 3 úrovně nábytku',
+      desc: 'Klikni na symbol „+“ v pokoji nebo na tlačítko „Nábytek“. Můžeš měnit 5 barev stěn, 5 barev nábytku a každý kus vylepšit až na 3. úroveň, která dává postavičkám bonus při péči!'
+    },
+    {
+      emoji: '🏛️',
+      title: 'Muzeum 20 postaviček Littlest Pet Shop',
+      desc: 'V horní liště najdeš „Muzeum (20)“. Uvidíš tam všechny postavičky, které už bydlí ve tvém domě, i černé siluety těch, které na objevení teprve čekají.'
+    },
+    {
+      emoji: '💾',
+      title: 'Ukládání a 3 herní pozice',
+      desc: 'Hra se ukládá automaticky při každé změně, nebo klikni na „Uložit a odejít“. Na úvodní obrazovce máš 3 samostatné sloty, takže si svůj domeček mohou založit i kamarádky!'
+    }
+  ],
+
   init() {
     this.bindMenuEvents();
     this.bindModalEvents();
     this.bindSlotEvents();
     this.bindGameHudEvents();
+    this.bindTutorialEvents();
 
     if (window.GameRooms) GameRooms.init();
     if (window.GamePets) GamePets.init();
@@ -46,6 +81,51 @@ const GameApp = {
         }
       });
     });
+  },
+
+  bindTutorialEvents() {
+    document.getElementById('btn-tutorial-prev')?.addEventListener('click', () => {
+      if (this.tutorialStep > 0) {
+        this.tutorialStep--;
+        this.renderTutorial();
+      }
+    });
+
+    document.getElementById('btn-tutorial-next')?.addEventListener('click', () => {
+      if (this.tutorialStep < this.TUTORIAL_STEPS.length - 1) {
+        this.tutorialStep++;
+        this.renderTutorial();
+      } else {
+        if (GameStorage.state) {
+          GameStorage.state.tutorialSeen = true;
+          GameStorage.saveCurrentGame();
+        }
+        this.toggleModal('tutorial', false);
+      }
+    });
+  },
+
+  openTutorial(startAtZero = true) {
+    if (startAtZero) this.tutorialStep = 0;
+    this.renderTutorial();
+    this.toggleModal('tutorial', true);
+  },
+
+  renderTutorial() {
+    const step = this.TUTORIAL_STEPS[this.tutorialStep];
+    if (!step) return;
+
+    document.getElementById('tutorial-step-badge').textContent = `Krok ${this.tutorialStep + 1} / ${this.TUTORIAL_STEPS.length}`;
+    document.getElementById('tutorial-emoji').textContent = step.emoji;
+    document.getElementById('tutorial-heading').textContent = step.title;
+    document.getElementById('tutorial-desc').textContent = step.desc;
+
+    const prevBtn = document.getElementById('btn-tutorial-prev');
+    const nextBtn = document.getElementById('btn-tutorial-next');
+    if (prevBtn) prevBtn.disabled = this.tutorialStep === 0;
+    if (nextBtn) {
+      nextBtn.textContent = this.tutorialStep === this.TUTORIAL_STEPS.length - 1 ? 'Začít hrát! 🎉' : 'Další ➡️';
+    }
   },
 
   renderSaveSlots() {
@@ -100,6 +180,11 @@ const GameApp = {
   },
 
   bindGameHudEvents() {
+    document.getElementById('btn-open-care')?.addEventListener('click', () => {
+      if (window.GamePets) GamePets.renderCareShop();
+      this.toggleModal('care', true);
+    });
+
     document.getElementById('btn-open-quests')?.addEventListener('click', () => {
       if (window.GameQuests) GameQuests.render();
       this.toggleModal('quests', true);
@@ -115,6 +200,10 @@ const GameApp = {
       this.toggleModal('museum', true);
     });
 
+    document.getElementById('btn-open-tutorial')?.addEventListener('click', () => {
+      this.openTutorial(true);
+    });
+
     document.getElementById('btn-save-exit')?.addEventListener('click', () => {
       GameStorage.saveCurrentGame();
       this.showScreen('main-menu');
@@ -124,6 +213,11 @@ const GameApp = {
   enterGame() {
     this.showScreen('game');
     this.refreshAllUI();
+
+    // Novému hráči se automaticky spustí průvodce
+    if (GameStorage.state && !GameStorage.state.tutorialSeen) {
+      this.openTutorial(true);
+    }
   },
 
   refreshAllUI() {
