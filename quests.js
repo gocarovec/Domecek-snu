@@ -1,6 +1,6 @@
 /**
  * quests.js
- * Úkoly propojené s minihrami ve stylu POU.
+ * Úkoly propojené s minihrami ve stylu POU (tempo zrychleno 1,5x).
  */
 
 const GameQuests = {
@@ -49,7 +49,6 @@ const GameQuests = {
     const rewardType = rewardEl?.dataset.rewardType || 'coins';
     const rewardAmount = Number(rewardEl?.dataset.rewardAmount || 70);
 
-    // Opakovatelné minihry se po vyzvednutí vynulují, aby šly hrát znovu
     if (questId === 'daily-care' || questId === 'feeding' || questId === 'playtime') {
       q.current = 0;
     } else {
@@ -165,6 +164,7 @@ const GameQuests = {
       if (timeLeft <= 0) finishGame();
     }, 1000);
 
+    // 1. Bublinková koupel (1,5x rychlejší)
     if (type === 'bubbles') {
       titleEl.textContent = '🧼 Bublinková koupel';
       hintEl.textContent = 'Klikej nebo ťukej na mýdlové bubliny!';
@@ -184,8 +184,13 @@ const GameQuests = {
 
       const loop = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (Math.random() < 0.06) {
-          bubbles.push({ x: 40 + Math.random() * 440, y: 360, r: 22 + Math.random() * 14, vy: 1.5 + Math.random() * 2 });
+        if (Math.random() < 0.09) {
+          bubbles.push({
+            x: 40 + Math.random() * 440,
+            y: 360,
+            r: 22 + Math.random() * 14,
+            vy: (1.5 + Math.random() * 2) * 1.5
+          });
         }
         bubbles.forEach((b, idx) => {
           b.y -= b.vy;
@@ -201,6 +206,8 @@ const GameQuests = {
         this.activeLoop = requestAnimationFrame(loop);
       };
       loop();
+
+    // 2. Padající dobroty (1,5x rychlejší)
     } else if (type === 'food-drop') {
       titleEl.textContent = '🍓 Padající dobroty';
       hintEl.textContent = 'Pohybuj košíčkem vlevo/vpravo a chytej dobrůtky!';
@@ -209,11 +216,11 @@ const GameQuests = {
 
       const loop = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (Math.random() < 0.05) {
+        if (Math.random() < 0.075) {
           items.push({
             x: 30 + Math.random() * 460,
             y: -20,
-            vy: 2.5 + Math.random() * 2,
+            vy: (2.5 + Math.random() * 2) * 1.5,
             icon: foods[Math.floor(Math.random() * foods.length)]
           });
         }
@@ -238,16 +245,18 @@ const GameQuests = {
         this.activeLoop = requestAnimationFrame(loop);
       };
       loop();
+
+    // 3. Pinkání s míčkem (1,5x rychlejší fyzika)
     } else if (type === 'ball-bounce') {
       titleEl.textContent = '⚽ Pinkání s míčkem';
       hintEl.textContent = 'Pohybuj plošinkou a odrážej míček vzhůru!';
-      let ball = { x: 260, y: 80, vx: 3.2, vy: 2 };
+      let ball = { x: 260, y: 80, vx: 3.2 * 1.5, vy: 2 * 1.5 };
 
       const loop = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ball.x += ball.vx;
         ball.y += ball.vy;
-        ball.vy += 0.14;
+        ball.vy += 0.14 * 2.25; // gravitace upravená pro 1,5x rychlost při zachování výšky odrazu
 
         if (ball.x < 20 || ball.x > canvas.width - 20) ball.vx *= -1;
         if (ball.y < 20) ball.vy = Math.abs(ball.vy);
@@ -258,14 +267,14 @@ const GameQuests = {
         ctx.fill();
 
         if (ball.y >= 290 && ball.y <= 315 && Math.abs(ball.x - pointerX) < 62 && ball.vy > 0) {
-          ball.vy = -7.2;
-          ball.vx = (ball.x - pointerX) * 0.12;
+          ball.vy = -7.2 * 1.5;
+          ball.vx = (ball.x - pointerX) * 0.12 * 1.5;
           score++;
           scoreEl.textContent = String(score);
         }
 
         if (ball.y > 360) {
-          ball = { x: 260, y: 60, vx: (Math.random() - 0.5) * 6, vy: 2 };
+          ball = { x: 260, y: 60, vx: (Math.random() - 0.5) * 6 * 1.5, vy: 2 * 1.5 };
         }
 
         ctx.font = '34px sans-serif';
@@ -275,10 +284,12 @@ const GameQuests = {
         this.activeLoop = requestAnimationFrame(loop);
       };
       loop();
+
+    // 4. Skákání do oblak (1,5x rychlejší skok)
     } else if (type === 'sky-jump') {
       titleEl.textContent = '🌟 Skákání do oblak';
       hintEl.textContent = 'Veď mazlíčka myší/prstem po modrých obláčcích!';
-      let pet = { x: 260, y: 240, vy: -8 };
+      let pet = { x: 260, y: 240, vy: -8 * 1.5 };
       const clouds = [
         { x: 220, y: 290, scored: true },
         { x: 100, y: 210, scored: false },
@@ -288,9 +299,9 @@ const GameQuests = {
 
       const loop = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pet.x += (pointerX - pet.x) * 0.15;
+        pet.x += (pointerX - pet.x) * 0.22;
         pet.y += pet.vy;
-        pet.vy += 0.28;
+        pet.vy += 0.28 * 2.25;
 
         if (pet.y < 140 && pet.vy < 0) {
           const dy = 140 - pet.y;
@@ -312,7 +323,7 @@ const GameQuests = {
           ctx.fill();
 
           if (pet.vy > 0 && pet.y >= c.y - 20 && pet.y <= c.y + 10 && Math.abs(pet.x - c.x) < 52) {
-            pet.vy = -8.8;
+            pet.vy = -8.8 * 1.5;
             if (!c.scored) {
               c.scored = true;
               score++;
@@ -323,7 +334,7 @@ const GameQuests = {
 
         if (pet.y > 360) {
           pet.y = 150;
-          pet.vy = -8;
+          pet.vy = -8 * 1.5;
         }
 
         ctx.font = '36px sans-serif';
